@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora — Hukuk artık herkes için anlaşılır.</title>
+  <meta
+    name="description"
+    content="Nexora, karmaşık sözleşmeleri, ihtarnameleri ve hukuki metinleri sade Türkçe ile açıklayan, ilgili kanun maddesi bağlamını ve net sonraki adımları sunan dijital hukuk rehberidir."
+  />
+  <meta property="og:title" content="Nexora — Hukuk artık herkes için anlaşılır." />
+  <meta
+    property="og:description"
+    content="Karmaşık hukuki metinleri günlük Türkçe ile sadeleştirin, riskli maddeleri görün ve bilinçli adım atın."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta name="theme-color" content="#0F4C4A" />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/agents.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Ana içeriğe atla</a>
+
+  <!-- Üst Gezinme -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Nexora ana sayfa">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#0F4C4A" />
+          <path d="M11 26V10H13.8L22.2 21.8V10H25V26H22.2L13.8 14.2V26H11Z" fill="#FAF8F4" />
+          <circle cx="24" cy="10" r="2.2" fill="#C49B56" />
+        </svg>
+        <span class="brand-name">Nexora</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Ana menü">
+        <a href="#ajan-mimarisi" class="nav-link">7 Ajan</a>
+        <a href="#yapay-zeka-kuresi" class="nav-link">AI Küresi</a>
+        <a href="./sozluk.html" class="nav-link">Sözlük</a>
+        <a href="#onizleme" class="nav-link">Önizleme</a>
+        <a href="#sss" class="nav-link">SSS</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="./ajanlar.html" class="btn btn--primary btn--sm" id="header-cta">7 Ajanı Çalıştır</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Menüyü aç"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobil Menü -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobil menü">
+    <ul class="mobile-nav-list">
+      <li><a href="#yapay-zeka-kuresi" class="mobile-nav-link">Yapay Zekâ Küresi</a></li>
+      <li><a href="#ajan-mimarisi" class="mobile-nav-link">7 Ajan Mimarisi</a></li>
+      <li><a href="./sozluk.html" class="mobile-nav-link">Sade Hukuk Sözlüğü</a></li>
+      <li><a href="#onizleme" class="mobile-nav-link">Hızlı Önizleme</a></li>
+      <li><a href="#sss" class="mobile-nav-link">SSS</a></li>
+    </ul>
+    <a href="./ajanlar.html" class="btn btn--primary mobile-nav-cta">7 Ajan Stüdyosunu Aç</a>
+  </nav>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">7 Ajanlı Türkçe Hukuki Denetim Platformu</p>
+          <h1 class="hero-title">
+            Hukuk artık herkes için <em>anlaşılır.</em>
+          </h1>
+          <p class="hero-description">
+            Belgenizi yükleyin: 6 uzman hukuk ajanı kendi alanında ayrı rapor üretsin, raporları
+            birbirleriyle çapraz sorgulasın ve <strong>Canlı Baş Denetçi Ajan</strong> hepsini
+            derleyip nihai karar raporunu çıkarsın.
+          </p>
+
+          <div class="hero-actions">
+            <a href="./ajanlar.html" class="btn btn--primary" id="hero-primary-cta">
+              Belge Yükle &amp; 7 Ajanı Başlat
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#ajan-mimarisi" class="btn btn--secondary" id="hero-secondary-cta">
+              7 Ajanı Tanı
+            </a>
+          </div>
+
+          <p class="hero-note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            Bilgilendirme ve ön inceleme amaçlıdır; avukatlık veya resmi hukuki danışmanlık yerine geçmez.
+          </p>
+        </div>
+
+        <div class="hero-media">
+          <figure class="hero-figure">
+            <div class="hero-image-wrap">
+              <img
+                src="./assets/hero-desk.jpg"
+                alt="Gün ışığı alan sade çalışma masasında açık hukuk kitabı ve pirinç dolma kalem"
+                class="hero-image"
+                width="1200"
+                height="900"
+                fetchpriority="high"
+              />
+            </div>
+            <figcaption class="hero-caption">
+              <span class="hero-caption-title">Türk Hukuku Bağlamıyla</span>
+              <span class="hero-caption-codes">TBK · İşK · TKHK · KVKK</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- İlkeler Şeridi -->
+    <section class="pillars-strip" aria-label="Temel ilkeler">
+      <div class="container pillars-grid">
+        <div class="pillar-item reveal">
+          <h2 class="pillar-title">Sade Türkçe</h2>
+          <p class="pillar-text">Ağır ve dolaylı hukuk kalıplarını, anlam kaybı olmadan yalın bir dile çevirir.</p>
+        </div>
+        <div class="pillar-item reveal">
+          <h2 class="pillar-title">Kaynaklı Bağlam</h2>
+          <p class="pillar-text">Her açıklamayı ilgili kanun maddesi referansıyla destekleyerek şeffaflık sunar.</p>
+        </div>
+        <div class="pillar-item reveal">
+          <h2 class="pillar-title">Gizlilik Öncelikli</h2>
+          <p class="pillar-text">Önizleme analizleri tarayıcınızda çalışır; metinleriniz dışarıya aktarılmaz.</p>
+        </div>
+        <div class="pillar-item reveal">
+          <h2 class="pillar-title">Uygulanabilir Adımlar</h2>
+          <p class="pillar-text">Yalnızca ne yazdığını değil, neleri kontrol etmeniz gerektiğini de özetler.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tek Merkezli Yapay Zekâ Küresi (Bilgi · Belge · Kütüphane · 7 Ajan) -->
+    <section class="section" id="yapay-zeka-kuresi" style="padding-bottom: 1rem;">
+      <div class="container">
+        <div class="sphere-hub reveal">
+          <div class="sphere-stage">
+            <!-- Özel küre görseli geldiğinde bu kutuya <img class="nexora-orb-img" src="./assets/nexora-sphere.png" alt="Nexora Yapay Zekâ Küresi" /> yerleştirilir -->
+            <div class="nexora-orb" id="nexora-orb" role="region" aria-label="Nexora Yapay Zekâ Küresi dosya bırakma alanı">
+              <input
+                type="file"
+                id="orb-file-input"
+                class="nexora-orb-input"
+                accept=".txt,.md,.csv,.json,.html,.htm,.docx,.pdf"
+                aria-label="Belgenizi Yapay Zekâ Küresine yükleyin"
+              />
+              <div class="nexora-orb-copy">
+                <span class="nexora-orb-label">Nexora Çekirdek</span>
+                <span class="nexora-orb-title">Belgeyi Küreye Bırakın</span>
+                <span class="nexora-orb-sub">Otomatik tanımla &amp; üret</span>
+              </div>
+            </div>
+
+            <div class="orbit-links" aria-label="Küre modülleri">
+              <a href="./sozluk.html" class="orbit-pill">Bilgi · Sözlük</a>
+              <a href="./ajanlar.html" class="orbit-pill">Belge · Yükle</a>
+              <a href="./ajanlar.html#yargitay-section" class="orbit-pill">Kütüphane · 11M Karar</a>
+              <a href="#ajan-mimarisi" class="orbit-pill">7 Canlı Ajan</a>
+            </div>
+          </div>
+
+          <div>
+            <p class="eyebrow">Tek Gömülü Merkez</p>
+            <h2 class="section-heading" style="font-size: clamp(1.7rem, 2.6vw, 2.25rem);">
+              Dosyanızı bırakın; ne üretilmesi gerektiğini otomatik belirlesin.
+            </h2>
+            <p class="section-lead" style="margin-bottom: 1rem;">
+              Bilgi, belge, 11 milyon doğrulanmış Yargıtay kütüphanesi ve 7 canlı ajan tek bir küre
+              etrafında birleşir. Yüklediğiniz metnin türü algılanır ve uygun denetim akışı hazır
+              olarak başlatılır.
+            </p>
+            <label for="orb-quick-input" class="skip-link">Otomatik tanımlama için metin yapıştırın</label>
+            <textarea
+              id="orb-quick-input"
+              class="evo-field"
+              rows="3"
+              placeholder="Veya kısa bir sözleşme / ihtarname / karar metni yapıştırın..."
+            ></textarea>
+            <div class="detect-card" id="orb-detect-box" aria-live="polite">
+              <p class="revision-text" style="margin:0;">
+                Belgeyi küreye bırakın veya metin yapıştırın; sistem belge türünü ve üretmesi gereken
+                raporları <strong>otomatik</strong> belirlesin.
+              </p>
+            </div>
+            <div style="margin-top: 1rem;">
+              <button type="button" class="btn btn--primary" id="orb-launch-btn">
+                7 Ajanla İncele ve Rapor Üret
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 Ajanlı Hukuki Denetim Mimarisi -->
+    <section class="section" id="ajan-mimarisi">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Çoklu Ajan Kadrosu · Toplam 7 Ajan</p>
+          <h2 class="section-heading">Altı uzman hukuk ajanı inceler, çapraz sorgular; Baş Denetçi nihai kararı çıkarır.</h2>
+          <p class="section-lead">
+            Tek bir genel özet yerine belgeniz altı ayrı hukuk uzmanlığından geçer. Her ajan bağımsız
+            rapor üretir, birbirlerinin bulgularına şerh veya çelişki düşer ve sonuçları Canlı Baş
+            Denetçi Ajan’a gönderir.
+          </p>
+        </div>
+
+        <div class="arch-diagram">
+          <div class="arch-specialists-grid">
+            <article class="arch-card reveal">
+              <p class="arch-card-code">A1 · TBK m. 299–378</p>
+              <h3 class="arch-card-title">Kira &amp; Gayrimenkul Ajanı</h3>
+              <p class="arch-card-text">Artış oranları, depozito üst sınırı, tahliye taahhüdü tarih riski ve yan gider dengesini denetler.</p>
+            </article>
+            <article class="arch-card reveal">
+              <p class="arch-card-code">A2 · 4857 s. İşK · TBK m. 420</p>
+              <h3 class="arch-card-title">İş &amp; SGK Ajanı</h3>
+              <p class="arch-card-text">Rekabet yasağı, deneme/ihbar süresi, fazla mesai sınırı ve tek taraflı cezai şartları inceler.</p>
+            </article>
+            <article class="arch-card reveal">
+              <p class="arch-card-code">A3 · 6502 s. TKHK</p>
+              <h3 class="arch-card-title">Tüketici &amp; E-Ticaret Ajanı</h3>
+              <p class="arch-card-text">Cayma hakkı, otomatik yenileme, iptal zorluğu ve tüketici aleyhine haksız şartları yakalar.</p>
+            </article>
+            <article class="arch-card reveal">
+              <p class="arch-card-code">A4 · 6098 s. TBK</p>
+              <h3 class="arch-card-title">Borçlar &amp; Sözleşmeler Ajanı</h3>
+              <p class="arch-card-text">Cezai şart, fesih dengesi, temerrüt/muacceliyet, müteselsil kefalet ve mücbir sebebi analiz eder.</p>
+            </article>
+            <article class="arch-card reveal">
+              <p class="arch-card-code">A5 · 6698 s. KVKK</p>
+              <h3 class="arch-card-title">KVKK &amp; Bilişim Ajanı</h3>
+              <p class="arch-card-text">Açık rıza ile aydınlatma ayrımını, yurt dışı veri aktarımını ve ticari ileti izinlerini denetler.</p>
+            </article>
+            <article class="arch-card reveal">
+              <p class="arch-card-code">A6 · HMK · İİK · TBK</p>
+              <h3 class="arch-card-title">Usul, Süre &amp; Uyuşmazlık Ajanı</h3>
+              <p class="arch-card-text">Tebligat/ihtarname şeklini, tek taraflı delil sözleşmelerini, yetki şartlarını ve süreleri çıkarır.</p>
+            </article>
+          </div>
+
+          <div class="arch-chief-card reveal">
+            <div class="arch-chief-copy">
+              <p class="verdict-eyebrow" style="margin-bottom: 0.45rem;">A0 · Canlı Ajan · Nihai Karar Mercii</p>
+              <h3 class="arch-chief-title">Baş Denetçi (Canlı Ajan)</h3>
+              <p class="arch-chief-text">
+                Altı uzman ajandan gelen bağımsız raporları ve 6×6 çapraz sorgulama kayıtlarını toplar,
+                çelişkileri çözümler, ağırlıklı risk endeksini hesaplar ve <strong>Nihai Karar Raporu</strong>
+                üreterek sorularınızı canlı yanıtlar.
+              </p>
+            </div>
+            <a href="./ajanlar.html" class="btn btn--light" id="arch-launch-btn">
+              Stüdyoda Belge İncele
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Özellikler -->
+    <section class="section section--linen" id="ozellikler">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Neler Sunar?</p>
+          <h2 class="section-heading">Karmaşık belgeleri okunabilir ve yönetilebilir hale getirir.</h2>
+          <p class="section-lead">
+            Hukuki bir metni imzalamadan önce nelerin sizin lehinize, nelerin riskli olduğunu anlamak için
+            sözlük karıştırmanıza gerek yok.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-head">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </div>
+              <span class="feature-index">01</span>
+            </div>
+            <h3 class="feature-title">Madde Madde Sadeleştirme</h3>
+            <p class="feature-description">
+              Uzun paragraflar ve iç içe geçmiş cümleler yerine her hükmü doğrudan, net ve günlük
+              konuşma dilinde özetlenmiş başlıklar altında sunar.
+            </p>
+            <div class="feature-meta">Kira · İş · Hizmet · Abonelik</div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-head">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+              </div>
+              <span class="feature-index">02</span>
+            </div>
+            <h3 class="feature-title">Risk ve Kritik Şart Tespiti</h3>
+            <p class="feature-description">
+              Tek taraflı cezai şartları, otomatik yenileme hükümlerini, belirsiz fesih sürelerini ve
+              yüksek sorumluluk doğurabilecek ifadeleri öncelik sırasına göre işaretler.
+            </p>
+            <div class="feature-meta">Yüksek · Orta · Standart Düzey</div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-head">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+              </div>
+              <span class="feature-index">03</span>
+            </div>
+            <h3 class="feature-title">Kanun Maddesi Bağlamı</h3>
+            <p class="feature-description">
+              Sözleşmede yazan her kuralın Türk hukukunda geçerli sınırlarla uyumlu olup olmadığını
+              anlamanız için ilgili kanun referanslarını yanında paylaşır.
+            </p>
+            <div class="feature-meta">TBK · İşK · TKHK · KVKK Referanslı</div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-head">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 11 12 14 22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </div>
+              <span class="feature-index">04</span>
+            </div>
+            <h3 class="feature-title">Net Yol Haritası</h3>
+            <p class="feature-description">
+              Okumayı bitirdiğinizde elinizde somut bir kontrol listesi kalır: hangi değişikliği
+              isteyebilirsiniz, hangi belgeleri saklamalısınız ve ne zaman uzmana başvurmalısınız?
+            </p>
+            <div class="feature-meta">Ön Kontrol Listesi · Kopyalanabilir Özet</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Canlı Etkileşimli Önizleme -->
+    <section class="section" id="onizleme">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <p class="eyebrow">Etkileşimli Önizleme</p>
+          <h2 class="section-heading">Bir hukuki maddenin nasıl sadeleştiğini görün.</h2>
+          <p class="section-lead">
+            Aşağıdaki gerçekçi örnek senaryolardan birini seçin veya kendi kısa metninizi yapıştırıp
+            yaygın hukuki kavramların anında nasıl açıklandığını inceleyin.
+          </p>
+        </div>
+
+        <div class="demo-shell reveal" id="demo-shell">
+          <div class="demo-topbar">
+            <div class="demo-tabs" role="tablist" aria-label="Örnek hukuki belgeler">
+              <button type="button" class="demo-tab is-active" role="tab" aria-selected="true" data-scenario="kira" id="tab-kira">
+                Kira Sözleşmesi
+              </button>
+              <button type="button" class="demo-tab" role="tab" aria-selected="false" data-scenario="is" id="tab-is">
+                İş Sözleşmesi
+              </button>
+              <button type="button" class="demo-tab" role="tab" aria-selected="false" data-scenario="tuketici" id="tab-tuketici">
+                Abonelik &amp; Cayma
+              </button>
+              <button type="button" class="demo-tab" role="tab" aria-selected="false" data-scenario="custom" id="tab-custom">
+                Kendi Metniniz
+              </button>
+            </div>
+            <span class="demo-badge" id="demo-source-badge">Simülasyon · TBK m. 344</span>
+          </div>
+
+          <div class="demo-body">
+            <!-- Sol Panel: Orijinal Metin veya Özel Giriş -->
+            <div class="demo-pane demo-pane--source">
+              <div class="demo-pane-label">
+                <span id="demo-left-label">Orijinal Sözleşme Maddesi</span>
+                <span class="mono-ref" id="demo-left-meta">Madde 7</span>
+              </div>
+
+              <div id="demo-preset-view">
+                <blockquote class="demo-source-text" id="demo-source-text"></blockquote>
+              </div>
+
+              <div id="demo-custom-view" hidden>
+                <label for="custom-legal-input" class="skip-link">İncelenecek hukuki metni girin</label>
+                <textarea
+                  id="custom-legal-input"
+                  class="demo-custom-textarea"
+                  placeholder="Örnek: Sözleşmenin süresinden önce feshi halinde 3 aylık kira bedeli tutarında cezai şart uygulanır ve depozito iadesi temerrüt halinde kesilir."
+                ></textarea>
+                <div class="demo-chip-row" aria-label="Hızlı örnek ekle">
+                  <button type="button" class="sample-chip" data-sample="kira-custom">Cezai şart &amp; depozito</button>
+                  <button type="button" class="sample-chip" data-sample="kvkk-custom">KVKK &amp; açık rıza</button>
+                  <button type="button" class="sample-chip" data-sample="cayma-custom">Cayma hakkı &amp; yenileme</button>
+                </div>
+              </div>
+
+              <div class="demo-source-footer">
+                <span id="demo-source-note">Gerçek hayatta sık karşılaşılan karmaşık ifade örneği</span>
+                <button type="button" class="btn btn--primary btn--sm" id="custom-analyze-btn" hidden>
+                  Terimleri Çözümle
+                </button>
+              </div>
+            </div>
+
+            <!-- Sağ Panel: Sadeleştirilmiş Analiz -->
+            <div class="demo-pane" aria-live="polite">
+              <div class="demo-pane-label">
+                <span>Nexora Sade Özeti</span>
+                <div class="demo-mode-switch" role="group" aria-label="Görünüm seçimi" id="demo-mode-switch">
+                  <button type="button" class="demo-mode-btn is-active" data-mode="analysis" id="mode-analysis" aria-pressed="true">
+                    Madde Analizi
+                  </button>
+                  <button type="button" class="demo-mode-btn" data-mode="roadmap" id="mode-roadmap" aria-pressed="false">
+                    Yol Haritası
+                  </button>
+                </div>
+              </div>
+
+              <p class="demo-output-summary" id="demo-output-summary"></p>
+              <ul class="demo-list" id="demo-output-list"></ul>
+
+              <div class="demo-output-actions">
+                <span class="demo-ref-pill" id="demo-ref-pill">TBK m. 342 · m. 344</span>
+                <button type="button" class="btn btn--secondary btn--sm" id="copy-summary-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  Özeti Kopyala
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="demo-disclaimer">
+          * Bu bölüm tarayıcı içi etkileşimli bir tanıtım simülasyonudur; özel durumlarınız için mutlaka bir avukata danışın.
+        </p>
+      </div>
+    </section>
+
+    <!-- Nasıl Çalışır -->
+    <section class="section section--linen" id="nasil-calisir">
+      <div class="container process-layout">
+        <div>
+          <div class="section-header reveal">
+            <p class="eyebrow">Nasıl Çalışır?</p>
+            <h2 class="section-heading">Üç adımda belirsizlikten netliğe.</h2>
+            <p class="section-lead">
+              İster yeni bir kira sözleşmesini gözden geçirin, ister bir abonelik şartını anlamaya çalışın;
+              süreç sade ve hızlı ilerler.
+            </p>
+          </div>
+
+          <ol class="steps-list">
+            <li class="step-item reveal">
+              <span class="step-num" aria-hidden="true">01</span>
+              <div>
+                <h3 class="step-title">Metni veya soruyu ekleyin</h3>
+                <p class="step-text">
+                  Anlamakta zorlandığınız maddeyi yapıştırın ya da gündelik hayattaki sorunuzu kendi
+                  kelimelerinizle yazın.
+                </p>
+              </div>
+            </li>
+            <li class="step-item reveal">
+              <span class="step-num" aria-hidden="true">02</span>
+              <div>
+                <h3 class="step-title">Kritik hükümler ayrıştırılsın</h3>
+                <p class="step-text">
+                  Nexora süreleri, cezai şartları, istisnaları ve yasal dayanakları belirginleştirerek
+                  risk düzeyine göre sıralar.
+                </p>
+              </div>
+            </li>
+            <li class="step-item reveal">
+              <span class="step-num" aria-hidden="true">03</span>
+              <div>
+                <h3 class="step-title">Sade özetle bilinçli karar verin</h3>
+                <p class="step-text">
+                  İmza öncesinde hangi noktaları müzakere edebileceğinizi veya avukatınıza tam olarak
+                  hangi soruyu soracağınızı net biçimde görün.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <figure class="process-figure reveal">
+          <img
+            src="./assets/clarity-scene.jpg"
+            alt="Keten masa üzerinde düzenli kenar notlu belge inceleyen eller, gözlük ve koyu yeşil defter"
+            width="1200"
+            height="900"
+          />
+          <figcaption>
+            Her özet, okuma yükünü azaltıp doğru soruları sormanızı kolaylaştırmak için tasarlanır.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Kullanım Alanları -->
+    <section class="section section--linen" id="kullanim-alanlari">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <p class="eyebrow">Kimler İçin?</p>
+          <h2 class="section-heading">Günlük hayattan iş süreçlerine herkes için.</h2>
+          <p class="section-lead">
+            Hukuki metinler yalnızca hukukçular için değil; o belgelerin altına imza atan her birey ve
+            girişimci için anlaşılır olmalıdır.
+          </p>
+        </div>
+
+        <div class="audiences-grid">
+          <article class="audience-column reveal">
+            <p class="audience-tag">Bireyler</p>
+            <h3 class="audience-title">Haklarınızı imzalamadan önce tanıyın</h3>
+            <ul class="check-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Kira kontratı, tahliye taahhüdü ve depozito iade şartlarını sade dille okuyun.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>İş sözleşmesindeki ihbar, deneme süresi ve rekabet yasağı maddelerini karşılaştırın.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Online alışveriş, garanti ve abonelik iptallerinde cayma haklarınızı hızlıca görün.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>KVKK aydınlatma metinlerinde verilerinizin nasıl işlendiğini netleştirin.</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="audience-column reveal">
+            <p class="audience-tag">Ekipler &amp; Girişimler</p>
+            <h3 class="audience-title">Sözleşme incelemelerini hızlandırın</h3>
+            <ul class="check-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Freelance, tedarikçi ve danışmanlık sözleşmelerindeki kritik yükümlülükleri özetleyin.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Cezai şart, gecikme faizi ve tek taraflı fesih hükümlerini hızla işaretleyin.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Avukat görüşmesi öncesinde tüm ekip için ortak, sade bir özet brifi hazırlayın.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Müşteri ve kullanıcı politikalarını daha anlaşılır bir dille gözden geçirin.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="domains-bar reveal" aria-label="Odak hukuk alanları">
+          <span class="domains-label">Odak Alanlar</span>
+          <span class="domain-item">Kira Hukuku</span>
+          <span class="domain-sep" aria-hidden="true">·</span>
+          <span class="domain-item">İş Hukuku</span>
+          <span class="domain-sep" aria-hidden="true">·</span>
+          <span class="domain-item">Tüketici Hakları</span>
+          <span class="domain-sep" aria-hidden="true">·</span>
+          <span class="domain-item">KVKK &amp; Gizlilik</span>
+          <span class="domain-sep" aria-hidden="true">·</span>
+          <span class="domain-item">Temel Sözleşmeler</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Etik & Sorumluluk Bandı -->
+    <section class="section section--pine" aria-labelledby="manifesto-heading">
+      <div class="container manifesto-grid">
+        <div class="reveal">
+          <p class="eyebrow eyebrow--light">Şeffaflık İlkemiz</p>
+          <h2 class="manifesto-quote" id="manifesto-heading">
+            “Nexora bir avukatın yerini almaz; avukatla konuşmadan önce sizi güçlendirir.”
+          </h2>
+          <p class="manifesto-sub">
+            Hukuki bilgiye erişim demokratikleştikçe insanlar daha doğru sorular sorar, zaman ve
+            maliyet kaybını azaltır. Sınırlarımızı açıkça çizmek, en az sade bir dil kadar önemlidir.
+          </p>
+        </div>
+
+        <div class="manifesto-points reveal">
+          <div class="manifesto-point">
+            <h3>Önce Anlaşılırlık</h3>
+            <p>Okuyucuyu teknik terimlerle yormadan, maddenin pratik sonucunu ilk cümlede açıklarız.</p>
+          </div>
+          <div class="manifesto-point">
+            <h3>Açık Kaynak &amp; Doğrulanabilirlik</h3>
+            <p>Belirttiğimiz her kanun referansını doğrudan kontrol edebilmeniz için mevzuat numaralarını görünür tutarız.</p>
+          </div>
+          <div class="manifesto-point">
+            <h3>Profesyonel Desteğe Yönlendirme</h3>
+            <p>Yüksek riskli, uyuşmazlık içeren veya mahkeme aşamasındaki konularda yetkin bir avukattan destek alınmasını öneririz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sıkça Sorulan Sorular -->
+    <section class="section" id="sss">
+      <div class="container container--narrow">
+        <div class="section-header section-header--center reveal">
+          <p class="eyebrow">SSS</p>
+          <h2 class="section-heading">Sıkça sorulan sorular</h2>
+          <p class="section-lead">
+            Nexora’nın kapsamı, gizlilik yaklaşımı ve yol haritası hakkında merak edilenler.
+          </p>
+        </div>
+
+        <div class="faq-list reveal" id="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">
+              <span>Nexora hukuki danışmanlık yerine geçer mi?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="faq-panel-inner">
+                <p>
+                  Hayır. Nexora bir bilgilendirme ve sadeleştirme aracıdır; avukat-müvekkil ilişkisi
+                  kurmaz ve resmi hukuki mütalaa yerine geçmez. Amacı, sözleşme ve belgeleri daha
+                  kolay anlamanızı sağlamak ve gerektiğinde bir avukata hazırlıklı gitmenize yardımcı
+                  olmaktır.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">
+              <span>Hangi Türk hukuku alanlarını kapsıyor?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-2" role="region" aria-labelledby="faq-btn-2">
+              <div class="faq-panel-inner">
+                <p>
+                  İlk aşamada günlük hayatta en sık karşılaşılan alanlara odaklanıyoruz: Türk Borçlar
+                  Kanunu kapsamındaki kira ve hizmet sözleşmeleri, İş Kanunu temel hükümleri, Tüketici
+                  Hakları (cayma, garanti, abonelik) ve KVKK aydınlatma/rıza metinleri.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">
+              <span>Canlı önizlemeye yazdığım metinler kaydediliyor mu?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-3" role="region" aria-labelledby="faq-btn-3">
+              <div class="faq-panel-inner">
+                <p>
+                  Hayır. Bu sayfadaki etkileşimli önizleme tamamen tarayıcınız içinde çalışır; herhangi
+                  bir sunucuya veri gönderilmez veya kaydedilmez. Gelecekteki belge yükleme modülleri
+                  de aynı gizlilik öncelikli mimariyle tasarlanacaktır.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">
+              <span>Küçük işletmeler ve serbest çalışanlar da kullanabilir mi?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-4" role="region" aria-labelledby="faq-btn-4">
+              <div class="faq-panel-inner">
+                <p>
+                  Evet. Özellikle düzenli hukuk departmanı olmayan KOBİ’ler, girişimler ve serbest
+                  çalışanlar; müşteri, tedarikçi ve gizlilik sözleşmelerini ön kontrolden geçirerek
+                  müzakere edilecek maddeleri hızlıca belirleyebilir.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-5" id="faq-btn-5">
+              <span>Nexora’nın geliştirme yol haritasında neler var?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-5" role="region" aria-labelledby="faq-btn-5">
+              <div class="faq-panel-inner">
+                <p>
+                  Yol haritamız dört fazdan oluşur: tanıtım ve etkileşimli önizleme, aranabilir sade
+                  hukuk kavramları sözlüğü, kaynaklı belge analiz motoru ve ekipler için ortak çalışma
+                  alanı. Ayrıntıları depodaki <span class="mono-ref">docs/roadmap.md</span> dosyasında
+                  bulabilirsiniz.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kapanış Çağrısı -->
+    <section class="section section--linen" id="erken-erisim">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div>
+            <p class="eyebrow">Güncellemelerden Haberdar Olun</p>
+            <h2 class="cta-title">Yeni modüller yayınlandığında ilk siz deneyin.</h2>
+            <p class="cta-text">
+              Hukuki kavram sözlüğü, dilekçe rehberleri ve gelişmiş sözleşme çözümleyici modülleri
+              yolda. E-posta adresinizi bırakarak erken erişim duyurularını takip edebilirsiniz.
+            </p>
+          </div>
+
+          <form class="waitlist-form" id="waitlist-form" novalidate>
+            <label for="waitlist-email" class="skip-link">E-posta adresiniz</label>
+            <div class="waitlist-row">
+              <input
+                type="email"
+                id="waitlist-email"
+                class="waitlist-input"
+                placeholder="adiniz@ornek.com"
+                autocomplete="email"
+                required
+              />
+              <button type="submit" class="btn btn--primary" id="waitlist-submit">
+                Listeye Katıl
+              </button>
+            </div>
+            <p class="waitlist-feedback" id="waitlist-feedback" aria-live="polite"></p>
+            <p class="waitlist-hint">
+              Demo önizleme: Form doğrulaması istemci tarafında çalışır; veriler sunucuya gönderilmez.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Alt Bilgi -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand" aria-label="Nexora başa dön">
+            <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect width="36" height="36" rx="8" fill="#0F4C4A" />
+              <path d="M11 26V10H13.8L22.2 21.8V10H25V26H22.2L13.8 14.2V26H11Z" fill="#FAF8F4" />
+              <circle cx="24" cy="10" r="2.2" fill="#C49B56" />
+            </svg>
+            <span class="brand-name">Nexora</span>
+          </a>
+          <p class="footer-tagline">“Hukuk artık herkes için anlaşılır.”</p>
+          <p class="footer-note">
+            Sunulan içerikler yalnızca genel bilgilendirme amacı taşır; somut uyuşmazlık ve sözleşme
+            kararlarınızda yetkili bir hukuk uzmanına başvurunuz.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Platform</h3>
+          <ul class="footer-links">
+            <li><a href="./ajanlar.html">7 Ajan Stüdyosu</a></li>
+            <li><a href="./sozluk.html">Sade Hukuk Sözlüğü</a></li>
+            <li><a href="#yapay-zeka-kuresi">Yapay Zekâ Küresi</a></li>
+            <li><a href="#ajan-mimarisi">7 Ajan Mimarisi</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Dokümantasyon</h3>
+          <ul class="footer-links">
+            <li><a href="./README.md">Proje Özeti (README)</a></li>
+            <li><a href="./docs/zero-hallucination-yargitay.md">Sıfır Halüsinasyon (11M)</a></li>
+            <li><a href="./docs/agent-system.md">7 Ajan Sistemi</a></li>
+            <li><a href="./docs/roadmap.md">Yol Haritası</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Proje</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/yaman0786/Nexora-" target="_blank" rel="noopener noreferrer">GitHub Deposu</a></li>
+            <li><a href="./CONTRIBUTING.md">Katkı Rehberi</a></li>
+            <li><a href="./LICENSE">MIT Lisansı</a></li>
+            <li><a href="#sss">Sıkça Sorulan Sorular</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2027 Nexora. Tüm hakları MIT lisansı çerçevesinde açıktır.</span>
+        <span>Sade Türkçe · Erişilebilir · Sıfır Halüsinasyon</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./scripts/app.js" defer></script>
+  <script type="module" src="./scripts/sphere-hub.js"></script>
+</body>
+</html>

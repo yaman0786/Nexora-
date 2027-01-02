@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora — 7 Ajanlı Hukuki Denetim Stüdyosu</title>
+  <meta
+    name="description"
+    content="Belgenizi yükleyin: 6 uzman hukuk ajanı bağımsız rapor üretsin, çapraz sorgulama yapsın ve Canlı Baş Denetçi Ajan nihai karar raporunu çıkarsın."
+  />
+  <meta name="theme-color" content="#0F4C4A" />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/agents.css" />
+</head>
+<body>
+  <a href="#ws-main" class="skip-link">Çalışma alanına atla</a>
+
+  <header class="ws-header">
+    <div class="container ws-header-inner">
+      <a href="./index.html" class="brand" aria-label="Nexora ana sayfaya dön">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#0F4C4A" />
+          <path d="M11 26V10H13.8L22.2 21.8V10H25V26H22.2L13.8 14.2V26H11Z" fill="#FAF8F4" />
+          <circle cx="24" cy="10" r="2.2" fill="#C49B56" />
+        </svg>
+        <span class="brand-name">Nexora</span>
+      </a>
+
+      <div class="ws-header-actions">
+        <a href="./index.html" class="btn btn--secondary btn--sm">Ana Sayfa</a>
+        <a href="./sozluk.html" class="btn btn--secondary btn--sm">Sözlük</a>
+        <button type="button" class="btn btn--secondary btn--sm" id="export-md-btn" disabled>
+          Raporu İndir (.md)
+        </button>
+        <button type="button" class="btn btn--primary btn--sm" id="print-report-btn" disabled>
+          Yazdır / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ws-main" id="ws-main">
+    <div class="container">
+      <div class="ws-intro">
+        <div>
+          <p class="eyebrow">1 Canlı Baş Denetçi + 6 Uzman Hukuk Ajanı</p>
+          <h1 class="ws-title">7 Ajanlı Hukuki Denetim Stüdyosu</h1>
+          <p class="ws-subtitle">
+            Belgenizi yükleyin veya yapıştırın. Altı uzman hukuk ajanı kendi alanında ayrı rapor üretir,
+            bulgularını çapraz sorgular ve tüm raporları <strong>Canlı Baş Denetçi Ajan</strong>’a iletir.
+          </p>
+        </div>
+        <div class="ws-engine-note" title="Tüm dosya çözümleme ve analiz tarayıcınızda çalışır">
+          <span class="ws-engine-dot" aria-hidden="true"></span>
+          <span>Tarayıcı İçi Yerel Motor · Gizlilik Öncelikli</span>
+        </div>
+      </div>
+
+      <div class="live-bar" id="live-bar" aria-live="polite">
+        <div class="live-bar-pills">
+          <span class="live-pill">
+            <span class="live-dot live-dot--warn" id="server-dot" aria-hidden="true"></span>
+            <strong id="server-status-label">Bağlantı kontrol ediliyor…</strong>
+          </span>
+          <span class="live-pill">Arama: <strong id="search-status-label">—</strong></span>
+          <span class="live-pill">Akıl Yürütme: <strong id="llm-status-label">—</strong></span>
+          <span class="live-pill">Sıfır Halüsinasyon: <strong id="zh-status-label">0 doğrulanmış karar</strong></span>
+        </div>
+        <button type="button" class="btn btn--secondary btn--sm" id="sync-agents-btn">
+          7 Ajanı Şimdi Güncelle
+        </button>
+      </div>
+
+      <!-- 4 Aşamalı Süreç Stepper -->
+      <ol class="pipeline-stepper" aria-label="Analiz aşamaları" id="pipeline-stepper">
+        <li class="pipeline-step is-active" data-step="upload">
+          <span class="pipeline-step-num">01</span>
+          <span class="pipeline-step-label">
+            Belge Girişi
+            <span class="pipeline-step-sub">Dosya yükle veya metin gir</span>
+          </span>
+        </li>
+        <li class="pipeline-step" data-step="specialists">
+          <span class="pipeline-step-num">02</span>
+          <span class="pipeline-step-label">
+            6 Uzman Raporu
+            <span class="pipeline-step-sub">Paralel hukuki inceleme</span>
+          </span>
+        </li>
+        <li class="pipeline-step" data-step="crossexam">
+          <span class="pipeline-step-num">03</span>
+          <span class="pipeline-step-label">
+            Çapraz Sorgulama
+            <span class="pipeline-step-sub">Çelişki ve şerh denetimi</span>
+          </span>
+        </li>
+        <li class="pipeline-step" data-step="verdict">
+          <span class="pipeline-step-num">04</span>
+          <span class="pipeline-step-label">
+            Nihai Karar
+            <span class="pipeline-step-sub">Baş Denetçi sentezi</span>
+          </span>
+        </li>
+      </ol>
+
+      <!-- Belge Yükleme ve Metin Giriş Kartı -->
+      <section class="ws-card" aria-labelledby="upload-heading">
+        <div class="upload-grid">
+          <div>
+            <div class="dropzone" id="doc-dropzone">
+              <input
+                type="file"
+                id="doc-file-input"
+                accept=".txt,.md,.csv,.json,.html,.htm,.docx,.pdf"
+                aria-label="İncelenecek belgeyi seçin"
+              />
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+              </div>
+              <h2 class="dropzone-title" id="upload-heading">Dosyanızı sürükleyin veya seçin</h2>
+              <p class="dropzone-text">
+                Dosya tamamen cihazınızda veya yerel sunucunuzda işlenir; dışarıya aktarılmaz.
+              </p>
+              <span class="dropzone-formats">.DOCX · .TXT · .MD · .HTML · metin tabanlı .PDF</span>
+            </div>
+            <p class="file-status" id="file-status" aria-live="polite"></p>
+          </div>
+
+          <div>
+            <div class="doc-editor-head">
+              <label for="doc-text-input" class="doc-editor-label">Veya Belge Metnini Doğrudan Yapıştırın</label>
+              <span class="mono-ref" id="doc-word-count">0 kelime</span>
+            </div>
+            <label for="doc-title-input" class="skip-link">Belge başlığı</label>
+            <input
+              type="text"
+              id="doc-title-input"
+              class="doc-title-input"
+              placeholder="Belge başlığı (ör. Kira Sözleşmesi 2027 Taslağı)"
+            />
+            <textarea
+              id="doc-text-input"
+              class="doc-textarea"
+              placeholder="Sözleşme, ihtarname veya kullanım koşullarının tam metnini buraya yapıştırın..."
+            ></textarea>
+            <div class="autodetect-banner" id="autodetect-banner" aria-live="polite">
+              <span><strong>Otomatik Tanımlama:</strong> Belge bekleniyor…</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sample-docs-bar">
+          <div class="sample-docs-list" aria-label="Örnek belgeler">
+            <span class="sample-docs-label">Örnek Belge:</span>
+            <button type="button" class="sample-chip" data-sample-doc="kira" id="sample-kira">Kira Sözleşmesi</button>
+            <button type="button" class="sample-chip" data-sample-doc="is" id="sample-is">İş &amp; Rekabet Yasağı</button>
+            <button type="button" class="sample-chip" data-sample-doc="abonelik" id="sample-abonelik">Abonelik &amp; KVKK</button>
+            <button type="button" class="sample-chip" data-sample-doc="tedarik" id="sample-tedarik">Tedarik &amp; Kefalet</button>
+          </div>
+
+          <div class="run-actions">
+            <label class="search-toggle" for="enable-live-search">
+              <input type="checkbox" id="enable-live-search" checked />
+              <span>Canlı arama açık</span>
+            </label>
+            <button type="button" class="btn btn--secondary btn--sm" id="mask-pii-btn" title="TCKN, IBAN, telefon, e-posta ve kart numaralarını maskele">
+              KVKK Maskele
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" id="clear-doc-btn">Temizle</button>
+            <button type="button" class="btn btn--primary" id="run-agents-btn">
+              7 Ajanlı Analizi Başlat
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 Ajanlı Canlı Kadro -->
+      <section aria-labelledby="roster-heading">
+        <div class="roster-header">
+          <h2 class="roster-title" id="roster-heading">Görevdeki 7 Ajan</h2>
+          <span class="roster-status-text" id="roster-status-text" aria-live="polite">Hazır · Belge bekleniyor</span>
+        </div>
+        <div class="roster-grid" id="roster-grid"></div>
+      </section>
+
+      <!-- Analiz Çıktıları -->
+      <section class="results-section" id="results-section" hidden aria-label="Analiz raporları">
+        <div class="ws-tabs" role="tablist" aria-label="Rapor görünümleri">
+          <button type="button" class="ws-tab is-active" role="tab" aria-selected="true" data-view="verdict" id="view-tab-verdict">
+            Nihai Karar Raporu (Baş Denetçi)
+          </button>
+          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-view="specialists" id="view-tab-specialists">
+            6 Uzman Raporu <span class="tab-count" id="specialists-count">6</span>
+          </button>
+          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-view="crossexam" id="view-tab-crossexam">
+            Çapraz Sorgulama <span class="tab-count" id="crossexam-count">0</span>
+          </button>
+        </div>
+
+        <!-- Sekme 1: Baş Denetçi Nihai Karar -->
+        <div id="panel-verdict" role="tabpanel" aria-labelledby="view-tab-verdict">
+          <div class="verdict-layout">
+            <div>
+              <article class="verdict-banner" id="verdict-banner">
+                <p class="verdict-eyebrow" id="verdict-eyebrow">A0 · Canlı Baş Denetçi Nihai Kararı</p>
+                <h2 class="verdict-title" id="verdict-title"></h2>
+                <p class="verdict-summary" id="verdict-summary"></p>
+                <div class="verdict-metrics">
+                  <div>
+                    <span class="verdict-metric-label">Genel Risk Endeksi</span>
+                    <span class="verdict-metric-value" id="metric-risk">—</span>
+                  </div>
+                  <div>
+                    <span class="verdict-metric-label">Ajan Mutabakatı</span>
+                    <span class="verdict-metric-value" id="metric-consensus">—</span>
+                  </div>
+                  <div>
+                    <span class="verdict-metric-label">Toplam / Yüksek Bulgu</span>
+                    <span class="verdict-metric-value" id="metric-findings">—</span>
+                  </div>
+                </div>
+              </article>
+
+              <div class="verdict-subcard" id="zh-gate-card">
+                <div class="revision-head" style="margin-bottom: 0.5rem;">
+                  <h3 style="margin: 0;">Sıfır Halüsinasyon · Yargıtay Doğrulama Kapısı</h3>
+                  <span class="risk-tag risk-tag--mid" id="zh-gate-badge">ZH-3LOCK-V1</span>
+                </div>
+                <p class="revision-text" id="zh-gate-note"></p>
+                <ul class="revision-list" id="zh-gate-list" style="margin-top: 0.85rem;"></ul>
+              </div>
+
+              <div class="verdict-subcard">
+                <h3>Öncelikli Revizyon Listesi</h3>
+                <ol class="revision-list" id="priority-revisions"></ol>
+              </div>
+
+              <div class="verdict-subcard">
+                <h3>Çapraz Sorgudan Çıkan Çözüm Kararları</h3>
+                <ul class="revision-list" id="conflict-resolutions"></ul>
+              </div>
+
+              <div class="verdict-subcard">
+                <h3>Altı Uzman Ajanın Revize Risk Dağılımı</h3>
+                <div class="agent-bars" id="agent-bars"></div>
+              </div>
+
+              <div class="verdict-subcard">
+                <h3>Atıf Yapılan Mevzuat &amp; Tespit Edilen Süreler</h3>
+                <div class="meta-pill-row" id="verdict-refs" style="margin-bottom: 0.9rem;"></div>
+                <p class="revision-text" id="verdict-deadlines"></p>
+              </div>
+            </div>
+
+            <!-- 7 Canlı Ajan Sohbeti -->
+            <aside class="auditor-chat" aria-label="Canlı 7 ajan sohbeti">
+              <div class="auditor-chat-head">
+                <h3 class="auditor-chat-title" id="chat-agent-title">Canlı Ajan Sohbeti</h3>
+                <p class="auditor-chat-sub">A0–A6 arasındaki 7 canlı ajandan dilediğinize doğrudan sorun</p>
+                <label for="chat-agent-select" class="skip-link">Sohbet edilecek ajanı seçin</label>
+                <select id="chat-agent-select" class="chat-agent-select"></select>
+              </div>
+              <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+              <div class="chat-quick-row">
+                <button type="button" class="sample-chip" data-chat-q="En riskli maddeler hangileri?">En riskli maddeler</button>
+                <button type="button" class="sample-chip" data-chat-q="Ajanlar arasında hangi çelişkiler çıktı?">Çelişkiler</button>
+                <button type="button" class="sample-chip" data-chat-q="Sürümün ve öğrendiğin kurallar neler?">Öğrenilenler</button>
+                <button type="button" class="sample-chip" data-chat-q="Öncelikli revizyon önerilerin neler?">Revizyonlar</button>
+              </div>
+              <form class="chat-form" id="chat-form">
+                <label for="chat-input" class="skip-link">Seçili ajana sorunuz</label>
+                <input
+                  type="text"
+                  id="chat-input"
+                  class="chat-input"
+                  placeholder="Seçili ajana sorunuzu yazın..."
+                />
+                <button type="submit" class="btn btn--primary btn--sm" id="chat-send-btn">Sor</button>
+              </form>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Sekme 2: 6 Uzman Raporu -->
+        <div id="panel-specialists" role="tabpanel" aria-labelledby="view-tab-specialists" hidden>
+          <div class="specialists-layout">
+            <div class="specialist-nav" id="specialist-nav" aria-label="Uzman ajan raporları"></div>
+            <article class="specialist-report-card" id="specialist-report-card"></article>
+          </div>
+        </div>
+
+        <!-- Sekme 3: Çapraz Sorgulama -->
+        <div id="panel-crossexam" role="tabpanel" aria-labelledby="view-tab-crossexam" hidden>
+          <div class="matrix-wrap">
+            <div class="roster-header">
+              <h3 class="roster-title" style="font-size: 1.2rem;">6×6 Çapraz Sorgulama Matrisi</h3>
+              <span class="demo-badge">Satır: Sorgulayan → Sütun: Sorgulanan</span>
+            </div>
+            <table class="matrix-table" id="cx-matrix-table"></table>
+          </div>
+
+          <div class="cx-filters" role="group" aria-label="Çapraz sorgu filtreleri">
+            <button type="button" class="demo-tab is-active" data-cx-filter="all" id="cx-filter-all">Tümü</button>
+            <button type="button" class="demo-tab" data-cx-filter="conflict" id="cx-filter-conflict">Çelişki Tespit</button>
+            <button type="button" class="demo-tab" data-cx-filter="caveat" id="cx-filter-caveat">Şerhler</button>
+            <button type="button" class="demo-tab" data-cx-filter="reinforce" id="cx-filter-reinforce">Güçlendirmeler</button>
+            <button type="button" class="demo-tab" data-cx-filter="confirm" id="cx-filter-confirm">Onaylar</button>
+          </div>
+
+          <div class="cx-feed" id="cx-feed"></div>
+        </div>
+      </section>
+
+      <!-- Canlı İnternet Araması, Öz-Gelişim ve Evrim Günlüğü -->
+      <section class="ws-card" id="evolution-section" style="margin-top: 2.5rem;" aria-labelledby="evolution-heading">
+        <div class="roster-header" style="margin-bottom: 1.25rem;">
+          <div>
+            <p class="eyebrow" style="margin-bottom: 0.35rem;">Canlı İnternet Araması &amp; Sürekli Öğrenme</p>
+            <h2 class="roster-title" id="evolution-heading">Ajan Güncelleme, Öğretme ve Arama Merkezi</h2>
+          </div>
+          <span class="demo-badge" id="evo-total-stats">0 öğrenilmiş kural · 0 analiz</span>
+        </div>
+
+        <div class="evolution-grid">
+          <!-- Canlı İnternet / Mevzuat Araması -->
+          <div class="verdict-subcard" style="margin-bottom: 0;">
+            <h3>Canlı İnternet / Mevzuat Araması</h3>
+            <form class="evo-form" id="live-search-form">
+              <div class="evo-form-row">
+                <select id="search-agent-select" class="evo-field" aria-label="Arama yapacak ajan"></select>
+                <input
+                  type="text"
+                  id="search-query-input"
+                  class="evo-field"
+                  placeholder="Ör. TÜFE kira artış sınırı 2027"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn btn--primary btn--sm" id="live-search-btn">
+                Canlı Ara ve Mevzuatı Kontrol Et
+              </button>
+            </form>
+            <div class="search-results-box" id="search-results-box" aria-live="polite">
+              <p class="revision-text">Herhangi bir ajanı seçip güncel mevzuat veya içtihat sorgulayabilirsiniz.</p>
+            </div>
+          </div>
+
+          <!-- Yeni Kural Öğret (Kendini Geliştirme) -->
+          <div class="verdict-subcard" style="margin-bottom: 0;">
+            <h3>Ajana Yeni Kural Öğret (Öz-Gelişim)</h3>
+            <form class="evo-form" id="teach-rule-form">
+              <div class="evo-form-row">
+                <select id="teach-agent-select" class="evo-field" aria-label="Öğretilecek uzman ajan"></select>
+                <select id="teach-severity-select" class="evo-field" aria-label="Risk düzeyi">
+                  <option value="high">Yüksek Risk</option>
+                  <option value="mid" selected>Orta Risk</option>
+                  <option value="low">Düşük Risk</option>
+                </select>
+              </div>
+              <div class="evo-form-row">
+                <input type="text" id="teach-keyword-input" class="evo-field" placeholder="Anahtar kelime(ler) (virgülle)" required />
+                <input type="text" id="teach-ref-input" class="evo-field" placeholder="Mevzuat (ör. TBK m. 344)" />
+              </div>
+              <input type="text" id="teach-title-input" class="evo-field" placeholder="Kural başlığı (ör. Yabancı para kira yasağı)" required />
+              <textarea id="teach-explanation-input" class="evo-field" rows="2" placeholder="Sade Türkçe açıklama (gelecek analizlerde kullanılacak)..." required></textarea>
+              <button type="submit" class="btn btn--secondary btn--sm" id="teach-rule-btn">
+                Kuralı Kaydet ve Ajan Sürümünü Yükselt
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="verdict-subcard" id="yargitay-section" style="margin-bottom: 1.5rem;">
+          <div class="revision-head" style="margin-bottom: 0.65rem;">
+            <h3 style="margin: 0;">Doğrulanmış Yargıtay Havuzu (Hedef Ölçek: 11 Milyon Karar)</h3>
+            <span class="meta-pill" id="yrg-stats-pill">0 Doğrulanmış · 0 Karantina · 0 Engellenen</span>
+          </div>
+          <p class="revision-text" style="margin-bottom: 1rem;">
+            <strong>Değişmez Kural (ZH-3LOCK-V1):</strong> Yalnızca <code>verified: true</code>,
+            <code>published: true</code> ve <code>finalized: true</code> olan kararlar kabul edilir.
+            Doğrulanmamış, yayınlanmamış veya kesinleşmemiş kayıtlar otomatik olarak karantinaya alınır.
+          </p>
+          <div class="evolution-grid" style="margin-bottom: 0;">
+            <div>
+              <form class="evo-form" id="yrg-search-form">
+                <input
+                  type="text"
+                  id="yrg-search-input"
+                  class="evo-field"
+                  placeholder="Doğrulanmış kararlarda ara (ör. kira artış, TBK 344)"
+                />
+                <button type="submit" class="btn btn--secondary btn--sm" id="yrg-search-btn">
+                  Doğrulanmış Kararlarda Ara
+                </button>
+              </form>
+              <div class="search-results-box" id="yrg-search-results"></div>
+            </div>
+            <div>
+              <form class="evo-form" id="yrg-ingest-form">
+                <textarea
+                  id="yrg-ingest-input"
+                  class="evo-field"
+                  rows="3"
+                  placeholder='JSON karar dizisi yapıştırın (verified, published, finalized, chamber, esasNo, kararNo, kararTarihi, summary)'
+                ></textarea>
+                <button type="submit" class="btn btn--primary btn--sm" id="yrg-ingest-btn">
+                  3-Kilit Doğrulamasıyla İçe Aktar
+                </button>
+              </form>
+              <div class="search-results-box" id="yrg-ingest-results"></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; margin: 0 0 0.85rem;">
+            Evrim &amp; Güncelleme Günlüğü
+          </h3>
+          <ul class="evo-log-list" id="evo-log-list"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>© 2027 Nexora · 7 Ajanlı Hukuki Denetim Stüdyosu</span>
+        <span>Bilgilendirme amaçlı yerel analiz · Hukuki danışmanlık yerine geçmez.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./scripts/agents-ui.js"></script>
+</body>
+</html>

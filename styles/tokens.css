@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Nexora Design Tokens
+   Sıcak editöryal hukuk kimliği — yüksek okunabilirlik ve sakin güven hissi
+   ========================================================================== */
+
+:root {
+  /* Yüzey Renkleri (HSL) */
+  --surface-canvas: hsl(40, 33%, 97%);      /* #FAF8F4 - Sıcak parşömen */
+  --surface-linen: hsl(39, 28%, 93%);       /* #F2EDE4 - İkincil bant */
+  --surface-elevated: hsl(0, 0%, 100%);     /* #FFFFFF - Temiz kart yüzeyi */
+  --surface-subtle: hsl(40, 24%, 95%);      /* #F6F3EC - Yumuşak dolgu */
+  --surface-notice: hsl(40, 67%, 95%);      /* #FBF5E9 - Bilgilendirme */
+  --surface-pine: hsl(178, 67%, 18%);       /* #0F4C4A - Ana marka bandı */
+  --surface-pine-deep: hsl(178, 69%, 13%);  /* #0A3735 - Koyu çam */
+
+  /* Metin (Mürekkep) Renkleri */
+  --ink-primary: hsl(218, 22%, 10%);        /* #14181F */
+  --ink-secondary: hsl(218, 13%, 33%);      /* #49515F */
+  --ink-muted: hsl(218, 10%, 46%);          /* #6A7280 */
+  --ink-inverse: hsl(40, 33%, 97%);         /* #FAF8F4 */
+  --ink-inverse-muted: hsl(168, 20%, 80%);  /* #C2D6D2 */
+
+  /* Marka ve Vurgu */
+  --brand-pine: hsl(178, 67%, 18%);         /* #0F4C4A */
+  --brand-pine-hover: hsl(178, 69%, 13%);   /* #0A3735 */
+  --brand-pine-tint: hsl(172, 27%, 92%);    /* #E5F0EE */
+  --brand-brass: hsl(36, 54%, 43%);         /* #A87932 */
+  --brand-brass-soft: hsl(38, 48%, 55%);    /* #C49B56 */
+  --brand-brass-tint: hsl(39, 55%, 92%);    /* #F6EDE0 */
+
+  /* Anlamsal Renkler */
+  --risk-high-bg: hsl(8, 65%, 95%);
+  --risk-high-ink: hsl(8, 56%, 36%);
+  --risk-mid-bg: hsl(39, 72%, 93%);
+  --risk-mid-ink: hsl(34, 65%, 30%);
+  --risk-safe-bg: hsl(168, 36%, 92%);
+  --risk-safe-ink: hsl(174, 58%, 22%);
+
+  /* Kenarlıklar */
+  --border-hairline: hsl(38, 22%, 87%);     /* #E6E0D6 */
+  --border-strong: hsl(36, 18%, 76%);       /* #CCC3B4 */
+  --border-inverse: hsla(40, 33%, 97%, 0.18);
+
+  /* Tipografi */
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Akıcı Yazı Boyutları */
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.2rem;
+  --text-xl: clamp(1.35rem, 1.8vw, 1.6rem);
+  --text-2xl: clamp(1.75rem, 2.7vw, 2.35rem);
+  --text-3xl: clamp(2.15rem, 3.6vw, 3.1rem);
+  --text-hero: clamp(2.55rem, 4.9vw, 4.15rem);
+
+  /* Aralıklar */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: clamp(4.5rem, 8vw, 7rem);
+
+  /* Düzen */
+  --container-max: 1180px;
+  --container-narrow: 760px;
+  --header-height: 74px;
+
+  /* Köşe Yuvarlaklıkları */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 999px;
+
+  /* Gölgeler (yumuşak, sıcak ve doğal) */
+  --shadow-xs: 0 1px 2px hsla(218, 22%, 10%, 0.04);
+  --shadow-sm: 0 4px 16px -4px hsla(30, 18%, 22%, 0.07), 0 1px 3px hsla(218, 22%, 10%, 0.04);
+  --shadow-md: 0 14px 36px -12px hsla(30, 18%, 18%, 0.12), 0 2px 6px hsla(218, 22%, 10%, 0.04);
+
+  /* Hareket */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 480ms;
+}

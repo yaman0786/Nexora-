@@ -1,0 +1,31 @@
+name: Nexora CI — Zero-Hallucination & Tests
+
+on:
+  push:
+    branches: [main, 'feat/**']
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Syntax check all JS/MJS modules
+        run: |
+          for f in server/*.mjs scripts/*.js scripts/*.mjs tests/*.mjs; do
+            node --check "$f"
+          done
+
+      - name: Run unit & integration test suite
+        run: npm test
+
+      - name: Enforce Zero-Hallucination & 3-Lock Benchmark
+        run: npm run benchmark

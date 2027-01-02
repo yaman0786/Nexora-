@@ -1,0 +1,13 @@
+# Sistem ve editör dosyaları
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Geçici ve yerel bağımlılıklar
+node_modules/
+.env
+.env.local
+data/knowledge-store.json
+data/*.tmp
