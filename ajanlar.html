@@ -37,6 +37,7 @@
 
       <div class="ws-header-actions">
         <a href="./index.html" class="btn btn--secondary btn--sm">Ana Sayfa</a>
+        <a href="./sozluk.html" class="btn btn--secondary btn--sm">Sözlük</a>
         <button type="button" class="btn btn--secondary btn--sm" id="export-md-btn" disabled>
           Raporu İndir (.md)
         </button>
@@ -155,6 +156,9 @@
               class="doc-textarea"
               placeholder="Sözleşme, ihtarname veya kullanım koşullarının tam metnini buraya yapıştırın..."
             ></textarea>
+            <div class="autodetect-banner" id="autodetect-banner" aria-live="polite">
+              <span><strong>Otomatik Tanımlama:</strong> Belge bekleniyor…</span>
+            </div>
           </div>
         </div>
 
@@ -172,6 +176,9 @@
               <input type="checkbox" id="enable-live-search" checked />
               <span>Canlı arama açık</span>
             </label>
+            <button type="button" class="btn btn--secondary btn--sm" id="mask-pii-btn" title="TCKN, IBAN, telefon, e-posta ve kart numaralarını maskele">
+              KVKK Maskele
+            </button>
             <button type="button" class="btn btn--secondary btn--sm" id="clear-doc-btn">Temizle</button>
             <button type="button" class="btn btn--primary" id="run-agents-btn">
               7 Ajanlı Analizi Başlat

@@ -4,10 +4,141 @@
    ========================================================================== */
 
 import { CHIEF_AUDITOR_AGENT, SPECIALIST_AGENTS } from './agents-data.js';
+import { SAFE_CLAUSES } from './redline-clauses.js';
 
 const normalizeTr = (text) => (text || '').toLocaleLowerCase('tr-TR');
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+/**
+ * KVKK Gizlilik Kalkanı — İstemci/Sunucu İçi Kişisel Veri Maskeleme
+ * TCKN, IBAN, TR telefon, e-posta ve 16 haneli kart numaralarını maskeler.
+ */
+export function maskSensitiveData(rawText) {
+  let text = String(rawText || '');
+  const counts = { tckn: 0, iban: 0, phone: 0, email: 0, card: 0 };
+
+  text = text.replace(/\bTR\s?\d{2}(?:\s?\d{4}){5}\s?\d{2}\b/gi, () => {
+    counts.iban += 1;
+    return '[IBAN GİZLENDİ]';
+  });
+
+  text = text.replace(/\b(?:\d{4}[\s-]){3}\d{4}\b/g, () => {
+    counts.card += 1;
+    return '[KART NO GİZLENDİ]';
+  });
+
+  text = text.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, () => {
+    counts.email += 1;
+    return '[E-POSTA GİZLENDİ]';
+  });
+
+  text = text.replace(/(?:\+90|0)\s*\(?5\d{2}\)?[\s-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}\b/g, () => {
+    counts.phone += 1;
+    return '[TELEFON GİZLENDİ]';
+  });
+
+  // 11 haneli TC Kimlik No kalıbı (0 ile başlamaz)
+  text = text.replace(/\b[1-9]\d{10}\b/g, () => {
+    counts.tckn += 1;
+    return '[TCKN GİZLENDİ]';
+  });
+
+  const totalMasked = counts.tckn + counts.iban + counts.phone + counts.email + counts.card;
+  return { maskedText: text, counts, totalMasked };
+}
+
+/**
+ * Otomatik Belge Tanımlama Motoru
+ * Yüklenen dosyanın türünü, öncelikli ajanları ve üretilmesi gereken
+ * çıktıları içerikten otomatik olarak belirler.
+ */
+export function detectDocumentType(rawText, fileName = '') {
+  const low = normalizeTr(`${fileName} ${rawText}`);
+  const classifiers = [
+    {
+      id: 'karar',
+      label: 'Yargıtay / Mahkeme Kararı',
+      terms: ['esas no', 'karar no', 'yargıtay', 'hukuk dairesi', 'hukuk genel kurulu', 'bozma', 'temyiz', 'istinaf'],
+      priorityAgents: ['A6 Usul', 'A4 Borçlar', 'A0 Baş Denetçi'],
+      outputs: ['3-Kilit Karar Künye Doğrulaması', 'İBK/HGK Yürürlük Kontrolü', 'Sadeleştirilmiş Karar Özeti']
+    },
+    {
+      id: 'ihtarname',
+      label: 'İhtarname / Resmî Bildirim',
+      terms: ['ihtarname', 'ihtar eden', 'muhatap', 'noter', 'süre içinde', 'aksi halde', 'tebliğ'],
+      priorityAgents: ['A6 Usul', 'A4 Borçlar', 'A1 Kira'],
+      outputs: ['Kritik Süre & Cevap Takvimi', 'İspat ve Tebligat Kontrolü', 'Risk Analizi & Sonraki Adım Planı']
+    },
+    {
+      id: 'kira',
+      label: 'Kira Sözleşmesi',
+      terms: ['kira', 'kiracı', 'kiraya veren', 'depozito', 'güvence bedeli', 'tahliye', 'tüfe', 'aidat'],
+      priorityAgents: ['A1 Kira', 'A4 Borçlar', 'A6 Usul'],
+      outputs: ['Artış & Depozito Yasal Sınır Kontrolü', 'Güvenli Madde Metinleri (Redline)', 'Teslim Tutanağı & Tahliye Riski']
+    },
+    {
+      id: 'is',
+      label: 'İş / Çalışma Sözleşmesi',
+      terms: ['çalışan', 'işveren', 'iş sözleşmesi', 'iş akdi', 'deneme süresi', 'ihbar', 'fazla mesai', 'rekabet yasağı', 'brüt maaş'],
+      priorityAgents: ['A2 İş Hukuku', 'A4 Borçlar', 'A5 KVKK'],
+      outputs: ['Rekabet & Cezai Şart (TBK m. 420) Denetimi', 'Güvenli Madde Metinleri (Redline)', 'Süreler & Fesih Özeti']
+    },
+    {
+      id: 'abonelik',
+      label: 'Tüketici / Abonelik Sözleşmesi',
+      terms: ['abonelik', 'üyelik', 'cayma hakkı', 'otomatik yenileme', 'mesafeli satış', 'iade', 'tüketici'],
+      priorityAgents: ['A3 Tüketici', 'A5 KVKK', 'A4 Borçlar'],
+      outputs: ['Cayma & Otomatik Yenileme Analizi', 'Haksız Şart Taraması', 'İptal & İtiraz Adım Planı']
+    },
+    {
+      id: 'kvkk',
+      label: 'KVKK Aydınlatma / Rıza Metni',
+      terms: ['kvkk', 'kişisel veri', 'açık rıza', 'aydınlatma metni', 'veri sorumlusu', 'yurt dışı', 'ticari ileti'],
+      priorityAgents: ['A5 KVKK', 'A3 Tüketici', 'A6 Usul'],
+      outputs: ['Aydınlatma / Açık Rıza Ayrım Denetimi', 'Veri Aktarım Risk Özeti', 'Güvenli Metin Önerisi (Redline)']
+    },
+    {
+      id: 'tedarik',
+      label: 'Ticari Tedarik / Hizmet / Kefalet Sözleşmesi',
+      terms: ['tedarik', 'hizmet sağlayıcı', 'fatura', 'müteselsil kefil', 'kefalet', 'muacceliyet', 'mücbir sebep', 'tahkim'],
+      priorityAgents: ['A4 Borçlar', 'A6 Usul', 'A0 Baş Denetçi'],
+      outputs: ['Cezai Şart & Kefalet (TBK m. 583) Denetimi', 'Güvenli Madde Metinleri (Redline)', 'Yetki, Delil ve Fesih Özeti']
+    }
+  ];
+
+  let best = null;
+  let bestScore = 0;
+
+  for (const c of classifiers) {
+    let score = 0;
+    for (const term of c.terms) {
+      if (low.includes(term)) score += 1;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      best = c;
+    }
+  }
+
+  if (!best || bestScore === 0) {
+    return {
+      typeId: 'genel',
+      label: 'Genel Hukuki Belge',
+      confidence: 55,
+      priorityAgents: ['A0 Baş Denetçi', 'A4 Borçlar', 'A6 Usul'],
+      outputs: ['7 Ajanlı Paralel İnceleme', 'Sadeleştirilmiş Özet & Çapraz Sorgu', 'Doğrulanmış Atıf Kontrolü']
+    };
+  }
+
+  return {
+    typeId: best.id,
+    label: best.label,
+    confidence: clamp(58 + bestScore * 9, 64, 98),
+    priorityAgents: best.priorityAgents,
+    outputs: best.outputs
+  };
+}
 
 function splitIntoClauses(rawText) {
   const cleaned = (rawText || '').replace(/\r\n/g, '\n').trim();
@@ -222,7 +353,8 @@ export function runSpecialistAnalysis(rawText, docMeta = {}, extraRulesMap = {})
         matchedKeywords: Array.from(new Set([...matchedHigh, ...matchedKeywords])).slice(0, 5),
         excerpt,
         explanation: rule.explanation,
-        recommendation: rule.recommendation
+        recommendation: rule.recommendation,
+        safeClause: rule.safeClause || SAFE_CLAUSES[rule.id] || null
       });
     }
 
@@ -585,7 +717,8 @@ export function runChiefAuditor(reports, crossExam, docMeta = {}, rawText = '') 
       severityLabel: item.severityLabel,
       ref: item.ref,
       agentLabel: `${item.agentCode} ${item.agentName}`,
-      action: item.recommendation
+      action: item.recommendation,
+      safeClause: item.safeClause || null
     }));
 
   // Çapraz sorgudan çıkan çözüm kararları
@@ -783,6 +916,9 @@ export function exportFullReportMarkdown(context) {
   } else {
     for (const rev of finalReport.priorityRevisions) {
       lines.push(`${rev.order}. **${rev.title}** (${rev.severityLabel} · ${rev.ref} · ${rev.agentLabel}) — ${rev.action}`);
+      if (rev.safeClause) {
+        lines.push(`   - *Önerilen Güvenli Metin:* ${rev.safeClause}`);
+      }
     }
   }
 
@@ -795,6 +931,9 @@ export function exportFullReportMarkdown(context) {
       for (const f of r.findings) {
         lines.push(`  - **[${f.severityLabel}] ${f.title}** (${f.ref}): ${f.explanation}`);
         lines.push(`    - *Öneri:* ${f.recommendation}`);
+        if (f.safeClause) {
+          lines.push(`    - *Önerilen Güvenli Madde:* ${f.safeClause}`);
+        }
       }
     }
     lines.push('');
@@ -805,6 +944,17 @@ export function exportFullReportMarkdown(context) {
     lines.push(`- **[${ex.typeLabel}] ${ex.fromCode} ${ex.fromName} → ${ex.toCode} ${ex.toName}** (*${ex.topic}*)`);
     lines.push(`  - *Soru:* ${ex.question}`);
     lines.push(`  - *Yanıt:* ${ex.response}`);
+  }
+
+  if (finalReport.publicationGate) {
+    const g = finalReport.publicationGate;
+    lines.push('', `## 4. Sıfır Halüsinasyon Yayın Kapısı (${g.policyId})`, '');
+    lines.push(`- **Durum:** ${g.statusLabel}`);
+    lines.push(`- **Not:** ${g.ruleNote}`);
+    lines.push(`- **Doğrulanmış Karar Atfı:** ${(g.verifiedCitations || []).length} | **Engellenen:** ${g.blockedCount || 0}`);
+    for (const c of g.verifiedCitations || []) {
+      lines.push(`  - **${c.chamber}** · ${c.esasNo} E. / ${c.kararNo} K. (${c.kararTarihi}) — ${c.summary}`);
+    }
   }
 
   return lines.join('\n');

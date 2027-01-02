@@ -13,12 +13,16 @@ import { promisify } from 'node:util';
 import { SAMPLE_DOCUMENTS } from '../scripts/agents-data.js';
 import {
   answerAgentQuestion,
+  detectDocumentType,
+  maskSensitiveData,
   runChiefAuditor,
   runCrossExamination,
   runSpecialistAnalysis
 } from '../scripts/agent-engine.js';
+import { SAFE_CLAUSES } from '../scripts/redline-clauses.js';
 import {
   auditReportForPublication,
+  auditTextCitations,
   filterUnverifiedCitations,
   getHierarchyScore,
   isDecisionPublishable
@@ -264,6 +268,79 @@ await test('Streaming 11M İçe Aktarım CLI: karışık JSONL satırlarını do
   assert.ok(okRec.contentHash && okRec.contentHash.length === 64);
 
   await fs.rm(tmpDir, { recursive: true, force: true });
+});
+
+await test('Aşılmış/Mülga Karar Kilidi: isSuperseded=true veya status=mülga kararlar RED edilir', () => {
+  assert.equal(
+    isDecisionPublishable({
+      chamber: '3. Hukuk Dairesi',
+      esasNo: '2020/10',
+      kararNo: '2020/20',
+      kararTarihi: '01.02.2020',
+      summary: 'İBK ile aşılmış eski karar.',
+      verified: true,
+      published: true,
+      finalized: true,
+      isSuperseded: true
+    }).allowed,
+    false
+  );
+  assert.equal(
+    isDecisionPublishable({
+      chamber: '3. Hukuk Dairesi',
+      esasNo: '2020/10',
+      kararNo: '2020/20',
+      kararTarihi: '01.02.2020',
+      summary: 'Mülga karar.',
+      verified: true,
+      published: true,
+      finalized: true,
+      status: 'mülga'
+    }).allowed,
+    false
+  );
+});
+
+await test('KVKK Gizlilik Kalkanı: TCKN, IBAN, telefon ve e-posta maskelenir', () => {
+  const sample = 'TC 12345678901, IBAN TR330006100519786457841326, Tel 0532 123 45 67, Mail deneme@ornek.com';
+  const res = maskSensitiveData(sample);
+  assert.equal(res.counts.tckn, 1);
+  assert.equal(res.counts.iban, 1);
+  assert.equal(res.counts.phone, 1);
+  assert.equal(res.counts.email, 1);
+  assert.ok(!res.maskedText.includes('12345678901'));
+  assert.ok(!res.maskedText.includes('deneme@ornek.com'));
+});
+
+await test('Otomatik Belge Tanımlama: 4 örnek belgeyi ve Yargıtay/İhtarname metnini doğru sınıflandırır', () => {
+  assert.equal(detectDocumentType(SAMPLE_DOCUMENTS.kira.content).typeId, 'kira');
+  assert.equal(detectDocumentType(SAMPLE_DOCUMENTS.is.content).typeId, 'is');
+  assert.equal(detectDocumentType(SAMPLE_DOCUMENTS.abonelik.content).typeId, 'abonelik');
+  assert.equal(detectDocumentType(SAMPLE_DOCUMENTS.tedarik.content).typeId, 'tedarik');
+  assert.equal(
+    detectDocumentType('Yargıtay 3. Hukuk Dairesi Esas No: 2023/10 Karar No: 2023/20 bozma hükmü').typeId,
+    'karar'
+  );
+  assert.equal(
+    detectDocumentType('İHTARNAME: Muhatap tarafa noter kanalıyla süre içinde aksi halde dava açılacağı tebliğ olunur.').typeId,
+    'ihtarname'
+  );
+});
+
+await test('Güvenli Madde (Redline) Kapsamı: tüm 23 uzman kuralı için güvenli madde metni mevcuttur', async () => {
+  const { SPECIALIST_AGENTS } = await import('../scripts/agents-data.js');
+  for (const agent of SPECIALIST_AGENTS) {
+    for (const rule of agent.rules) {
+      assert.ok(SAFE_CLAUSES[rule.id] && SAFE_CLAUSES[rule.id].length > 25, `Eksik safeClause: ${rule.id}`);
+    }
+  }
+});
+
+await test('Metin Künye Denetimi (auditTextCitations): doğrulanmamış atıfları işaretler', async () => {
+  const audit = await auditTextCitations('Dilekçede 2024/7777 E. ve 2024/8888 K. kararlarına dayanıldı.');
+  assert.equal(audit.totalCitationsFound, 2);
+  assert.equal(audit.publishable, false);
+  assert.equal(audit.unverifiedCount, 2);
 });
 
 console.log(`\nTÜM TESTLER GEÇTİ: ${passed} / ${passed}`);

@@ -45,9 +45,9 @@
 
       <nav class="nav-desktop" aria-label="Ana menü">
         <a href="#ajan-mimarisi" class="nav-link">7 Ajan</a>
-        <a href="#ozellikler" class="nav-link">Özellikler</a>
-        <a href="#onizleme" class="nav-link">Hızlı Önizleme</a>
-        <a href="#nasil-calisir" class="nav-link">Nasıl Çalışır?</a>
+        <a href="#yapay-zeka-kuresi" class="nav-link">AI Küresi</a>
+        <a href="./sozluk.html" class="nav-link">Sözlük</a>
+        <a href="#onizleme" class="nav-link">Önizleme</a>
         <a href="#sss" class="nav-link">SSS</a>
       </nav>
 
@@ -74,10 +74,10 @@
   <!-- Mobil Menü -->
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobil menü">
     <ul class="mobile-nav-list">
+      <li><a href="#yapay-zeka-kuresi" class="mobile-nav-link">Yapay Zekâ Küresi</a></li>
       <li><a href="#ajan-mimarisi" class="mobile-nav-link">7 Ajan Mimarisi</a></li>
-      <li><a href="#ozellikler" class="mobile-nav-link">Özellikler</a></li>
+      <li><a href="./sozluk.html" class="mobile-nav-link">Sade Hukuk Sözlüğü</a></li>
       <li><a href="#onizleme" class="mobile-nav-link">Hızlı Önizleme</a></li>
-      <li><a href="#nasil-calisir" class="mobile-nav-link">Nasıl Çalışır?</a></li>
       <li><a href="#sss" class="mobile-nav-link">SSS</a></li>
     </ul>
     <a href="./ajanlar.html" class="btn btn--primary mobile-nav-cta">7 Ajan Stüdyosunu Aç</a>
@@ -160,6 +160,72 @@
         <div class="pillar-item reveal">
           <h2 class="pillar-title">Uygulanabilir Adımlar</h2>
           <p class="pillar-text">Yalnızca ne yazdığını değil, neleri kontrol etmeniz gerektiğini de özetler.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tek Merkezli Yapay Zekâ Küresi (Bilgi · Belge · Kütüphane · 7 Ajan) -->
+    <section class="section" id="yapay-zeka-kuresi" style="padding-bottom: 1rem;">
+      <div class="container">
+        <div class="sphere-hub reveal">
+          <div class="sphere-stage">
+            <!-- Özel küre görseli geldiğinde bu kutuya <img class="nexora-orb-img" src="./assets/nexora-sphere.png" alt="Nexora Yapay Zekâ Küresi" /> yerleştirilir -->
+            <div class="nexora-orb" id="nexora-orb" role="region" aria-label="Nexora Yapay Zekâ Küresi dosya bırakma alanı">
+              <input
+                type="file"
+                id="orb-file-input"
+                class="nexora-orb-input"
+                accept=".txt,.md,.csv,.json,.html,.htm,.docx,.pdf"
+                aria-label="Belgenizi Yapay Zekâ Küresine yükleyin"
+              />
+              <div class="nexora-orb-copy">
+                <span class="nexora-orb-label">Nexora Çekirdek</span>
+                <span class="nexora-orb-title">Belgeyi Küreye Bırakın</span>
+                <span class="nexora-orb-sub">Otomatik tanımla &amp; üret</span>
+              </div>
+            </div>
+
+            <div class="orbit-links" aria-label="Küre modülleri">
+              <a href="./sozluk.html" class="orbit-pill">Bilgi · Sözlük</a>
+              <a href="./ajanlar.html" class="orbit-pill">Belge · Yükle</a>
+              <a href="./ajanlar.html#yargitay-section" class="orbit-pill">Kütüphane · 11M Karar</a>
+              <a href="#ajan-mimarisi" class="orbit-pill">7 Canlı Ajan</a>
+            </div>
+          </div>
+
+          <div>
+            <p class="eyebrow">Tek Gömülü Merkez</p>
+            <h2 class="section-heading" style="font-size: clamp(1.7rem, 2.6vw, 2.25rem);">
+              Dosyanızı bırakın; ne üretilmesi gerektiğini otomatik belirlesin.
+            </h2>
+            <p class="section-lead" style="margin-bottom: 1rem;">
+              Bilgi, belge, 11 milyon doğrulanmış Yargıtay kütüphanesi ve 7 canlı ajan tek bir küre
+              etrafında birleşir. Yüklediğiniz metnin türü algılanır ve uygun denetim akışı hazır
+              olarak başlatılır.
+            </p>
+            <label for="orb-quick-input" class="skip-link">Otomatik tanımlama için metin yapıştırın</label>
+            <textarea
+              id="orb-quick-input"
+              class="evo-field"
+              rows="3"
+              placeholder="Veya kısa bir sözleşme / ihtarname / karar metni yapıştırın..."
+            ></textarea>
+            <div class="detect-card" id="orb-detect-box" aria-live="polite">
+              <p class="revision-text" style="margin:0;">
+                Belgeyi küreye bırakın veya metin yapıştırın; sistem belge türünü ve üretmesi gereken
+                raporları <strong>otomatik</strong> belirlesin.
+              </p>
+            </div>
+            <div style="margin-top: 1rem;">
+              <button type="button" class="btn btn--primary" id="orb-launch-btn">
+                7 Ajanla İncele ve Rapor Üret
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -752,9 +818,9 @@
           <h3 class="footer-heading">Platform</h3>
           <ul class="footer-links">
             <li><a href="./ajanlar.html">7 Ajan Stüdyosu</a></li>
+            <li><a href="./sozluk.html">Sade Hukuk Sözlüğü</a></li>
+            <li><a href="#yapay-zeka-kuresi">Yapay Zekâ Küresi</a></li>
             <li><a href="#ajan-mimarisi">7 Ajan Mimarisi</a></li>
-            <li><a href="#ozellikler">Özellikler</a></li>
-            <li><a href="#onizleme">Hızlı Önizleme</a></li>
           </ul>
         </div>
 
@@ -762,8 +828,8 @@
           <h3 class="footer-heading">Dokümantasyon</h3>
           <ul class="footer-links">
             <li><a href="./README.md">Proje Özeti (README)</a></li>
+            <li><a href="./docs/zero-hallucination-yargitay.md">Sıfır Halüsinasyon (11M)</a></li>
             <li><a href="./docs/agent-system.md">7 Ajan Sistemi</a></li>
-            <li><a href="./docs/architecture.md">Mimari Tasarım</a></li>
             <li><a href="./docs/roadmap.md">Yol Haritası</a></li>
           </ul>
         </div>
@@ -781,7 +847,7 @@
 
       <div class="footer-bottom">
         <span>© 2027 Nexora. Tüm hakları MIT lisansı çerçevesinde açıktır.</span>
-        <span>Sade Türkçe · Erişilebilir · Gizlilik Öncelikli</span>
+        <span>Sade Türkçe · Erişilebilir · Sıfır Halüsinasyon</span>
       </div>
     </div>
   </footer>
@@ -789,5 +855,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./scripts/app.js" defer></script>
+  <script type="module" src="./scripts/sphere-hub.js"></script>
 </body>
 </html>

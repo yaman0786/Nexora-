@@ -32,6 +32,7 @@ import { checkOfficialFeedConnectivity, performLiveSearch } from './web-search.m
 import {
   ZERO_HALLUCINATION_POLICY,
   auditReportForPublication,
+  auditTextCitations,
   filterUnverifiedCitations,
   getVerifierStats,
   ingestDecisionsBatch
@@ -40,8 +41,34 @@ import { getActiveAdapterInfo, queryCorpusDecisions } from './corpus-adapter.mjs
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
+
+// Sıfır bağımlılık .env yükleyici (mevcut ortam değişkenlerini ezmez)
+try {
+  const envRaw = await fs.readFile(path.join(ROOT_DIR, '.env'), 'utf-8');
+  for (const line of envRaw.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eqIdx = trimmed.indexOf('=');
+    if (eqIdx <= 0) continue;
+    const key = trimmed.slice(0, eqIdx).trim();
+    const val = trimmed.slice(eqIdx + 1).trim().replace(/^["']|["']$/g, '');
+    if (key && !(key in process.env)) {
+      process.env[key] = val;
+    }
+  }
+} catch {
+  // .env dosyası isteğe bağlıdır
+}
+
 const PORT = Number.parseInt(process.env.PORT || '4175', 10);
+const HOST = process.env.HOST || '127.0.0.1';
 const AUTO_SYNC_INTERVAL_MS = Number.parseInt(process.env.AUTO_SYNC_INTERVAL_MS || String(6 * 60 * 60 * 1000), 10);
+
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'same-origin'
+};
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -61,6 +88,7 @@ let latestContext = null;
 
 function sendJson(res, status, data) {
   res.writeHead(status, {
+    ...SECURITY_HEADERS,
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store'
   });
@@ -73,12 +101,21 @@ async function readBody(req) {
   for await (const chunk of req) {
     total += chunk.length;
     if (total > 2 * 1024 * 1024) {
-      throw new Error('İstek boyutu sınırı aşıldı (en fazla 2 MB).');
+      const err = new Error('İstek boyutu sınırı aşıldı (en fazla 2 MB).');
+      err.statusCode = 413;
+      throw err;
     }
     chunks.push(chunk);
   }
   const raw = Buffer.concat(chunks).toString('utf-8');
-  return raw ? JSON.parse(raw) : {};
+  if (!raw) return {};
+  try {
+    return JSON.parse(raw);
+  } catch {
+    const err = new Error('Geçersiz JSON gövdesi.');
+    err.statusCode = 400;
+    throw err;
+  }
 }
 
 async function runSelfUpdateCycle(reason = 'manual') {
@@ -379,21 +416,38 @@ async function handleApi(req, res, url) {
     });
   }
 
+  if (req.method === 'POST' && pathname === '/api/yargitay/verify-text') {
+    const body = await readBody(req);
+    const text = String(body.text || '').trim();
+    if (!text) return sendJson(res, 400, { ok: false, error: 'Doğrulanacak metin boş olamaz.' });
+    const audit = await auditTextCitations(text);
+    return sendJson(res, 200, { ok: true, ...audit });
+  }
+
   return sendJson(res, 404, { ok: false, error: 'API uç noktası bulunamadı.' });
 }
 
 async function serveStatic(req, res, url) {
+  if (url.pathname === '/favicon.ico') {
+    const svg = await fs.readFile(path.join(ROOT_DIR, 'assets', 'favicon.svg'));
+    res.writeHead(200, { ...SECURITY_HEADERS, 'Content-Type': 'image/svg+xml' });
+    res.end(svg);
+    return;
+  }
+
   const safePath = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
   const resolved = path.normalize(path.join(ROOT_DIR, safePath));
 
-  // Dizin dışına çıkma ve sunucu/gizli dosya erişimini engelle
+  // Dizin dışına çıkma ve sunucu/veritabanı/test/gizli dosya erişimini engelle
+  const blockedPrefixes = ['/server', '/data', '/db', '/tests', '/.git'];
+  const blockedFiles = ['/package.json', '/scripts/ingest-yargitay.mjs', '/scripts/sample-format-detector.mjs'];
   if (
     !resolved.startsWith(ROOT_DIR) ||
-    safePath.startsWith('/server') ||
-    safePath.startsWith('/data') ||
+    blockedPrefixes.some((p) => safePath === p || safePath.startsWith(`${p}/`)) ||
+    blockedFiles.includes(safePath) ||
     path.basename(resolved).startsWith('.')
   ) {
-    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.writeHead(403, { ...SECURITY_HEADERS, 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Erişim engellendi');
     return;
   }
@@ -401,10 +455,10 @@ async function serveStatic(req, res, url) {
   try {
     const data = await fs.readFile(resolved);
     const ext = path.extname(resolved).toLowerCase();
-    res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+    res.writeHead(200, { ...SECURITY_HEADERS, 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
     res.end(data);
   } catch {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.writeHead(404, { ...SECURITY_HEADERS, 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Dosya bulunamadı');
   }
 }
@@ -418,16 +472,18 @@ const server = http.createServer(async (req, res) => {
       await serveStatic(req, res, url);
     }
   } catch (err) {
-    sendJson(res, 500, { ok: false, error: err.message || 'Sunucu hatası oluştu.' });
+    sendJson(res, err.statusCode || 500, { ok: false, error: err.message || 'Sunucu hatası oluştu.' });
   }
 });
 
-server.listen(PORT, '127.0.0.1', async () => {
+server.listen(PORT, HOST, async () => {
   await loadStore();
-  console.log(`Nexora 7-Ajanlı Canlı Sunucu çalışıyor: http://127.0.0.1:${PORT}`);
-  console.log(`- Stüdyo: http://127.0.0.1:${PORT}/ajanlar.html`);
+  console.log(`Nexora 7-Ajanlı Canlı Sunucu çalışıyor: http://${HOST}:${PORT}`);
+  console.log(`- Stüdyo: http://${HOST}:${PORT}/ajanlar.html`);
+  console.log(`- Sözlük: http://${HOST}:${PORT}/sozluk.html`);
   console.log(`- Arama API: ${process.env.SEARCH_API_KEY ? `Etkin (${process.env.SEARCH_PROVIDER || 'tavily'})` : 'Açık web / yedek mod'}`);
   console.log(`- LLM API: ${process.env.LLM_API_KEY ? 'Etkin' : 'Yerel canlı kural + öğrenme motoru'}`);
+  console.log(`- Yargıtay Adaptör: ${getActiveAdapterInfo().mode}`);
 });
 
 if (AUTO_SYNC_INTERVAL_MS >= 60_000) {

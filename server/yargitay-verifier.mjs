@@ -56,6 +56,9 @@ export function isDecisionPublishable(record) {
   if (record.finalized !== true) {
     reasons.push('Karar kesinleşmemiş (finalized !== true).');
   }
+  if (record.isSuperseded === true || /^(mülga|aşılmış|superseded|overruled)$/i.test(String(record.status || '').trim())) {
+    reasons.push('Karar güncel değil / üst içtihatla aşılmış (isSuperseded === true).');
+  }
   if (!String(record.chamber || '').trim()) {
     reasons.push('Yargıtay daire bilgisi eksik.');
   }
@@ -262,8 +265,8 @@ export async function searchVerifiedDecisions(query, { agentId = null, limit = 5
 
   const scored = [];
   for (const decision of index.verifiedDecisions) {
-    // Çalışma zamanında da 3 kilidi tekrar doğrula
-    if (!decision.verified || !decision.published || !decision.finalized) continue;
+    // Çalışma zamanında da 3 kilidi ve güncellik şartını tekrar doğrula
+    if (!decision.verified || !decision.published || !decision.finalized || decision.isSuperseded) continue;
     if (agentId && decision.agentDomains?.length > 0 && !decision.agentDomains.includes(agentId)) {
       continue;
     }
@@ -384,6 +387,54 @@ export async function auditReportForPublication(reports, finalReport, externalSe
       verifiedCitations.length === 0
         ? 'Bu belgedeki bulgular için doğrulanmış, yayınlanmış ve kesinleşmiş Yargıtay kararı bulunamadı. Sıfır Halüsinasyon kuralı gereği hiçbir karar numarası uydurulmadı; yalnızca kanun maddesi uyarıları gösterildi.'
         : `${verifiedCitations.length} doğrulanmış, yayınlanmış ve kesinleşmiş karar eşleştirildi (İBK / Genel Kurul / güncel daire önceliğiyle).`
+  };
+}
+
+export async function auditTextCitations(rawText) {
+  const index = await loadVerifiedIndex();
+  const source = String(rawText || '');
+  const citationPattern = /\b(\d{4}\/\d+)\s*(E\.|Esas|K\.|Karar)/gi;
+  const found = [];
+  const verified = [];
+  const unverified = [];
+  const seen = new Set();
+
+  let match;
+  while ((match = citationPattern.exec(source)) !== null) {
+    const label = match[0].trim();
+    if (seen.has(label)) continue;
+    seen.add(label);
+    found.push(label);
+
+    const num = match[1];
+    const isEsas = /^e/i.test(match[2]);
+    const hit = index.verifiedDecisions.find(
+      (d) =>
+        d.verified === true &&
+        d.published === true &&
+        d.finalized === true &&
+        !d.isSuperseded &&
+        (isEsas ? d.esasNo === num : d.kararNo === num)
+    );
+
+    if (hit) {
+      verified.push({ citation: label, decision: { id: hit.id, chamber: hit.chamber, esasNo: hit.esasNo, kararNo: hit.kararNo, kararTarihi: hit.kararTarihi } });
+    } else {
+      unverified.push({
+        citation: label,
+        reason: 'Doğrulanmış, yayınlanmış, kesinleşmiş ve güncel havuzda bulunamadı.'
+      });
+    }
+  }
+
+  return {
+    policyId: ZERO_HALLUCINATION_POLICY.id,
+    totalCitationsFound: found.length,
+    verifiedCount: verified.length,
+    unverifiedCount: unverified.length,
+    publishable: unverified.length === 0,
+    verified,
+    unverified
   };
 }
 

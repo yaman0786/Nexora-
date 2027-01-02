@@ -213,7 +213,14 @@ export async function performLiveSearch(agentId, query) {
 export async function checkOfficialFeedConnectivity() {
   const checkedAt = new Date().toISOString();
   try {
-    const resp = await fetchWithTimeout('https://www.resmigazete.gov.tr/', { method: 'HEAD' }, 3500);
+    const resp = await fetchWithTimeout(
+      'https://www.resmigazete.gov.tr/',
+      { method: 'GET', headers: { 'User-Agent': 'Nexora-Legal-Agent/1.0' } },
+      3500
+    );
+    if (resp.body && typeof resp.body.cancel === 'function') {
+      await resp.body.cancel().catch(() => {});
+    }
     return {
       checkedAt,
       reachable: resp.ok || resp.status < 500,

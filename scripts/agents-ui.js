@@ -7,8 +7,10 @@
 import { CHIEF_AUDITOR_AGENT, SAMPLE_DOCUMENTS, SPECIALIST_AGENTS } from './agents-data.js';
 import {
   answerAgentQuestion,
+  detectDocumentType,
   exportFullReportMarkdown,
   extractTextFromFile,
+  maskSensitiveData,
   runChiefAuditor,
   runCrossExamination,
   runSpecialistAnalysis
@@ -31,8 +33,10 @@ import {
     fileStatus: document.getElementById('file-status'),
     titleInput: document.getElementById('doc-title-input'),
     textInput: document.getElementById('doc-text-input'),
+    autoDetectBanner: document.getElementById('autodetect-banner'),
     wordCount: document.getElementById('doc-word-count'),
     enableLiveSearch: document.getElementById('enable-live-search'),
+    maskPiiBtn: document.getElementById('mask-pii-btn'),
     clearBtn: document.getElementById('clear-doc-btn'),
     runBtn: document.getElementById('run-agents-btn'),
     exportBtn: document.getElementById('export-md-btn'),
@@ -638,6 +642,17 @@ import {
                 ${f.excerpt ? `<blockquote class="finding-excerpt">“${escapeHtml(f.excerpt)}”</blockquote>` : ''}
                 <p class="revision-text">${escapeHtml(f.explanation)}</p>
                 <p class="finding-rec"><strong>Öneri:</strong> ${escapeHtml(f.recommendation)}</p>
+                ${
+                  f.safeClause
+                    ? `<div class="redline-box">
+                        <div class="redline-head">
+                          <span>Önerilen Güvenli Madde (Redline)</span>
+                          <button type="button" class="redline-copy-btn" data-copy-clause="${escapeHtml(f.safeClause)}">Kopyala</button>
+                        </div>
+                        <span>${escapeHtml(f.safeClause)}</span>
+                      </div>`
+                    : ''
+                }
               </div>`
               )
               .join('')}
@@ -1320,12 +1335,87 @@ import {
     });
   }
 
-  // Başlat
+  function updateAutoDetect() {
+    if (!els.autoDetectBanner) return;
+    const raw = (els.textInput.value || '').trim();
+    if (raw.length < 15) {
+      els.autoDetectBanner.innerHTML =
+        '<span><strong>Otomatik Tanımlama:</strong> Belge bekleniyor…</span>';
+      return;
+    }
+    const detected = detectDocumentType(raw, els.titleInput.value);
+    const pii = maskSensitiveData(raw);
+    els.autoDetectBanner.innerHTML = `
+      <span><strong>Otomatik Tanımlama:</strong> ${escapeHtml(detected.label)} (%${detected.confidence}) · Öncelik: ${escapeHtml(detected.priorityAgents.join(', '))}</span>
+      <span class="mono-ref">${pii.totalMasked > 0 ? `KVKK: ${pii.totalMasked} veri maskelenebilir` : 'Hassas veri saptanmadı'}</span>
+    `;
+  }
+
+  els.textInput.addEventListener('input', updateAutoDetect);
+  els.titleInput.addEventListener('input', updateAutoDetect);
+
+  if (els.maskPiiBtn) {
+    els.maskPiiBtn.addEventListener('click', () => {
+      const res = maskSensitiveData(els.textInput.value);
+      if (res.totalMasked === 0) {
+        showToast('Metinde maskelenecek TCKN, IBAN, telefon, e-posta veya kart no bulunmadı.');
+        return;
+      }
+      els.textInput.value = res.maskedText;
+      updateWordCount();
+      updateAutoDetect();
+      const parts = [];
+      if (res.counts.tckn) parts.push(`${res.counts.tckn} TCKN`);
+      if (res.counts.iban) parts.push(`${res.counts.iban} IBAN`);
+      if (res.counts.phone) parts.push(`${res.counts.phone} telefon`);
+      if (res.counts.email) parts.push(`${res.counts.email} e-posta`);
+      if (res.counts.card) parts.push(`${res.counts.card} kart`);
+      showToast(`KVKK Kalkanı: ${parts.join(', ')} maskelendi.`);
+    });
+  }
+
+  document.addEventListener('click', async (e) => {
+    const copyBtn = e.target.closest('[data-copy-clause]');
+    if (!copyBtn) return;
+    const text = copyBtn.getAttribute('data-copy-clause') || '';
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Güvenli madde metni panoya kopyalandı.');
+    } catch {
+      showToast('Kopyalama desteklenmedi.');
+    }
+  });
+
+  // Başlat — Ana ekran Yapay Zekâ Küresinden gelen belge varsa otomatik yükle
   populateAgentSelects();
   initRuntimeStates();
-  els.titleInput.value = SAMPLE_DOCUMENTS.kira.title;
-  els.textInput.value = SAMPLE_DOCUMENTS.kira.content;
-  els.fileStatus.textContent = `Başlamak için hazır: ${SAMPLE_DOCUMENTS.kira.filename} (veya kendi dosyanızı yükleyin)`;
+
+  let handoff = null;
+  try {
+    const rawHandoff = window.sessionStorage.getItem('nexora_handoff_doc');
+    if (rawHandoff) {
+      handoff = JSON.parse(rawHandoff);
+      window.sessionStorage.removeItem('nexora_handoff_doc');
+    }
+  } catch {
+    handoff = null;
+  }
+
+  if (handoff && handoff.text) {
+    els.titleInput.value = handoff.title || 'Küre Üzerinden Yüklenen Belge';
+    els.textInput.value = handoff.text;
+    els.fileStatus.textContent = 'Ana ekran Yapay Zekâ Küresinden aktarıldı.';
+  } else {
+    els.titleInput.value = SAMPLE_DOCUMENTS.kira.title;
+    els.textInput.value = SAMPLE_DOCUMENTS.kira.content;
+    els.fileStatus.textContent = `Başlamak için hazır: ${SAMPLE_DOCUMENTS.kira.filename} (veya kendi dosyanızı yükleyin)`;
+  }
+
   updateWordCount();
-  connectToServer();
+  updateAutoDetect();
+  connectToServer().then(() => {
+    if (handoff && handoff.autoRun) {
+      runFullPipeline();
+    }
+  });
 })();

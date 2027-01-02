@@ -1277,6 +1277,207 @@
   font-weight: 600;
 }
 
+/* Ana Ekran Yapay Zekâ Küresi (Görsel Değiştirilebilir Alan) */
+.sphere-hub {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.sphere-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 1.5rem 1rem;
+  border-radius: var(--radius-md);
+  background: radial-gradient(circle at 50% 42%, hsl(172, 26%, 91%) 0%, hsl(40, 28%, 95%) 68%, transparent 100%);
+}
+
+.nexora-orb {
+  position: relative;
+  width: clamp(190px, 24vw, 248px);
+  height: clamp(190px, 24vw, 248px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1.25rem;
+  border: 1px solid hsla(36, 54%, 43%, 0.45);
+  background:
+    radial-gradient(circle at 34% 28%, hsl(175, 42%, 34%) 0%, hsl(178, 67%, 18%) 54%, hsl(180, 72%, 10%) 100%);
+  color: var(--ink-inverse);
+  box-shadow:
+    0 24px 48px -20px hsla(178, 67%, 14%, 0.48),
+    inset 0 1px 18px hsla(40, 33%, 97%, 0.18);
+  cursor: pointer;
+  transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+  overflow: hidden;
+}
+
+.nexora-orb::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  border: 1px solid hsla(38, 56%, 72%, 0.32);
+  pointer-events: none;
+}
+
+.nexora-orb::after {
+  content: "";
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 24%, hsla(40, 60%, 96%, 0.18), transparent 46%);
+  pointer-events: none;
+}
+
+.nexora-orb:hover,
+.nexora-orb.is-dragover {
+  transform: scale(1.035);
+  box-shadow:
+    0 28px 56px -18px hsla(178, 67%, 14%, 0.58),
+    0 0 0 4px hsla(36, 54%, 43%, 0.22);
+}
+
+.nexora-orb-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.nexora-orb-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.nexora-orb-copy {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.nexora-orb-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: hsl(38, 56%, 74%);
+  margin-bottom: 0.3rem;
+}
+
+.nexora-orb-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.nexora-orb-sub {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.76rem;
+  color: var(--ink-inverse-muted);
+}
+
+.orbit-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.orbit-pill {
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface-elevated);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  transition: border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.orbit-pill:hover {
+  border-color: var(--brand-pine);
+  color: var(--brand-pine);
+}
+
+.detect-card {
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+  margin-top: var(--space-3);
+}
+
+.redline-box {
+  margin-top: 0.65rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-xs);
+  background-color: var(--brand-pine-tint);
+  border: 1px solid hsla(178, 40%, 28%, 0.22);
+  font-size: 0.84rem;
+  color: var(--ink-primary);
+}
+
+.redline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--brand-pine);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.redline-copy-btn {
+  border: 0;
+  background: transparent;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--brand-pine);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.autodetect-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.65rem 0.95rem;
+  margin-top: var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-notice);
+  border: 1px solid hsl(38, 42%, 82%);
+  font-size: 0.82rem;
+  color: var(--ink-primary);
+}
+
 /* Duyarlı Düzen */
 @media (max-width: 1120px) {
   .roster-grid {
@@ -1285,6 +1486,7 @@
 }
 
 @media (max-width: 980px) {
+  .sphere-hub,
   .upload-grid,
   .verdict-layout,
   .specialists-layout,

@@ -2,99 +2,54 @@
 
 > **“Nexora – hukuk artık herkes için anlaşılır.”**
 
-Nexora, karmaşık sözleşmeleri ve hukuki metinleri **1 Canlı Baş Denetçi Ajan** ve **6 Uzman Hukuk Ajanı**ndan oluşan toplam **7 ajanlı** iş akışıyla inceleyen, gizlilik öncelikli ve şeffaf bir dijital hukuk denetim platformudur.
+Nexora; tek merkezli **Yapay Zekâ Küresi**, **7 canlı ajan** (`A0` Baş Denetçi + `A1–A6` Uzman Hukuk Ajanı), **Sade Türk Hukuku Sözlüğü**, **KVKK Gizlilik Kalkanı**, **Güvenli Madde (Redline)** şablonları ve **Sıfır Halüsinasyon (`ZH-3LOCK-V1`)** yayın kapısıyla tasarlanmış Türkçe hukuki denetim platformudur.
 
 ---
 
-## 7 Ajanlı Hukuki Denetim Mimarisi (`ajanlar.html`)
+## Temel Bileşenler
 
-- **A1 — Kira & Gayrimenkul Ajanı** (`TBK m. 299–378`)
-- **A2 — İş & SGK Ajanı** (`4857 s. İşK`, `TBK m. 420`, `TBK m. 444–445`)
-- **A3 — Tüketici & E-Ticaret Ajanı** (`6502 s. TKHK`)
-- **A4 — Borçlar & Sözleşmeler Ajanı** (`6098 s. TBK`)
-- **A5 — KVKK & Bilişim Ajanı** (`6698 s. KVKK`, `6563 s. ETK`)
-- **A6 — Usul, Süre & Uyuşmazlık Ajanı** (`HMK`, `İİK`, `TBK m. 146–147`)
-- **A0 — Baş Denetçi (Canlı Ajan):** 6 uzman raporu ve **6×6 çapraz sorgulama** kayıtlarını derler, çelişkileri çözümler, **Nihai Karar Raporu** üretir ve sorularınızı canlı yanıtlar.
-
-### Temel Özellikler
-
-- **Dosya Yükleme:** `.docx`, `.txt`, `.md`, `.html`, `.csv` ve metin tabanlı `.pdf` dosyaları tamamen tarayıcı içinde okunur.
-- **6 Ayrı Uzman Raporu:** Her ajan kendi alanında risk skoru (`0–100`), eşleşen madde alıntısı, mevzuat dayanağı ve revizyon önerisi üretir.
-- **Çapraz Sorgulama Matrisi:** Ajanlar birbirlerinin raporlarını sorgular; *Çelişki Tespit*, *Şerh Düşüldü*, *Güçlendirildi* ve *Onaylandı* kayıtları üretip skorları revize eder.
-- **Nihai Karar & Canlı Sohbet:** Ağırlıklı risk endeksi, mutabakat oranı, öncelikli revizyon listesi, tespit edilen süreler ve Baş Denetçi canlı soru-cevap paneli.
-- **Dışa Aktarma:** Tam raporu Markdown (`.md`) olarak indirebilir veya doğrudan yazdırıp PDF olarak kaydedebilirsiniz.
+| Sayfa / Araç | Açıklama |
+| --- | --- |
+| `index.html` | Tanıtım sayfası + tek merkezli **Yapay Zekâ Küresi** (`scripts/sphere-hub.js`, özel görsele hazır yuva) ve otomatik belge tanımlama |
+| `ajanlar.html` | **7 Canlı Ajan Stüdyosu**: `.docx/.txt/.md/.html/.pdf` yükleme, **KVKK Maskeleme**, 6 ayrı uzman raporu, **Redline** güvenli madde metinleri, **6×6 çapraz sorgulama**, **Nihai Karar Raporu**, canlı 7 ajan sohbeti ve Markdown/PDF çıktı |
+| `sozluk.html` | **36 kavramlık** aranabilir, kategori filtreli ve kanun referanslı **Sade Türk Hukuku Sözlüğü** |
+| `server/index.mjs` | Sıfır harici bağımlılıklı canlı Node.js orkestratör (`.env` otomatik okuma, güvenlik başlıkları, `POST /api/yargitay/verify-text`, canlı arama adaptörü, kalıcı öğrenme ve periyodik öz-güncelleme) |
+| `db/schema.sql` | **11 milyon Yargıtay kararı** için PostgreSQL 16+ + Türkçe FTS + `pgvector` + `publishable_yargitay_decisions` görünümü + `decision_supersedes` yürürlük ilişkisi |
 
 ---
 
-## Dizin Yapısı
+## Değişmez Kural: Sıfır Halüsinasyon (`ZH-3LOCK-V1`)
 
-```text
-Nexora-/
-├── index.html               # Tanıtım sayfası, 7 ajan mimarisi ve hızlı önizleme
-├── ajanlar.html             # 7 ajanlı belge yükleme, çapraz sorgu ve Baş Denetçi stüdyosu
-├── styles/
-│   ├── tokens.css           # Renk, tipografi, boşluk ve gölge tasarım tokenları
-│   ├── main.css             # Ana sayfa stilleri
-│   └── agents.css           # 7 ajanlı stüdyo, 6×6 matris ve yazdırma (@media print) stilleri
-├── scripts/
-│   ├── app.js               # Ana sayfa etkileşimleri ve hızlı sadeleştirme simülasyonu
-│   ├── agents-data.js       # 7 ajan tanımları, kurallar ve 4 örnek Türkçe belge
-│   ├── agent-engine.js      # DOCX/metin okuma, analiz, çapraz sorgu ve Baş Denetçi motoru
-│   └── agents-ui.js         # Stüdyo arayüz kontrolcüsü
-├── assets/
-│   ├── hero-desk.jpg
-│   ├── clarity-scene.jpg
-│   └── favicon.svg
-├── docs/
-│   ├── agent-system.md      # 7 ajanlı iş akışı ve LLM API adaptör rehberi
-│   ├── architecture.md      # Teknik mimari
-│   ├── design-system.md     # Tasarım sistemi ve dil ilkeleri
-│   └── roadmap.md           # Yol haritası
-├── CONTRIBUTING.md
-├── LICENSE
-└── README.md
-```
+1. Bir karar yalnızca **`verified === true`**, **`published === true`**, **`finalized === true`**, **`isSuperseded !== true`** ve eksiksiz resmi künyeyle (`Daire`, `Esas No`, `Karar No`, `Tarih`, `SHA-256`) yayınlanabilir.
+2. Doğrulanmış karar havuzunda eşleşme yoksa hiçbir ajan tahminî karar numarası üretmez; yalnızca kanun maddesi uyarısı verilir ve *"doğrulanmış karar bulunamadı"* notu düşülür.
+3. Sohbet ve LLM yanıtları çıkışta **`filterUnverifiedCitations`** filtresinden geçer; havuz dışı her `YYYY/SAYI E./K.` atfı engellenir.
 
 ---
 
-## Yerel Ortamda Çalıştırma
+## Hızlı Başlangıç
 
-### 1. Canlı 7-Ajanlı Sunucu (Önerilen — sıfır harici paket)
+### Node.js Canlı Sunucu (Önerilen)
 
 ```bash
-cp .env.example .env   # isteğe bağlı: SEARCH_API_KEY ve LLM_API_KEY ekleyin
-npm start              # node server/index.mjs
+cp .env.example .env   # isteğe bağlı: SEARCH_API_KEY, LLM_API_KEY, YARGITAY_API_URL
+npm start              # http://127.0.0.1:4175
 ```
 
-- Tanıtım sayfası: `http://127.0.0.1:4175/index.html`
-- 7 Canlı Ajan Stüdyosu: `http://127.0.0.1:4175/ajanlar.html`
-- Sağlık kontrolü: `http://127.0.0.1:4175/api/health`
-
-### 2. Yalnızca Statik Önizleme (tarayıcı `localStorage` hafızasıyla)
+### Docker ile Çalıştırma
 
 ```bash
-python3 -m http.server 8080
+docker build -t nexora-legal .
+docker run -p 4175:4175 -v "$(pwd)/data:/app/data" nexora-legal
 ```
 
-> **Dürüstlük Notu:** Canlı internet araması (`Tavily / Serper / Brave`) ve LLM tabanlı muhakeme için `.env` ortam değişkenleri tanımlanabilir. Anahtar girilmediğinde sistem sahte sonuç üretmeden açık web denemesi, resmi mevzuat portalları ve yerel canlı/öğrenme motoruyla şeffaf biçimde çalışır.
+### Test, Benchmark ve 11M Yargıtay Araçları
 
----
-
-## Sorumluluk ve Gizlilik
-
-- Nexora **bilgilendirme ve ön inceleme** aracıdır; avukatlık veya resmi hukuki danışmanlık yerine geçmez.
-- Mevcut sürümde tüm dosya okuma, 6 ajan raporu, çapraz sorgulama ve Baş Denetçi sentezi **tarayıcı içi yerel kurallarla** çalışır; yüklenen dosyalar dış sunucuya gönderilmez.
-
----
-
-## Sıfır Halüsinasyon & 11M Yargıtay Araçları
-
-- **Değişmez Kural (`ZH-3LOCK-V1`):** Yalnızca `verified === true`, `published === true` ve `finalized === true` kararlar raporlara ve sohbet yanıtlarına girebilir; eşleşmeyen bulgularda karar numarası uydurulmaz.
-- **Otomatik Testler:** `npm test` (`tests/verify-all.mjs` — 7/7)
-- **Kalite Benchmark:** `npm run benchmark` (`tests/benchmark-checkmate.mjs` — %0 halüsinasyon, %100 karantina)
-- **11M Akışkan İçe Aktarım:** `npm run ingest -- ./ham-kararlar.jsonl` (`scripts/ingest-yargitay.mjs`)
-- **Sunucu Format Tanıyıcı:** `npm run detect -- ./ornek.jsonl` (`scripts/sample-format-detector.mjs`)
-- **Üretim DB Şeması:** [db/schema.sql](./db/schema.sql) (PostgreSQL 16+ · Türkçe FTS · `pgvector` · `decision_supersedes` yürürlük ilişkisi)
+```bash
+npm test                                    # 12/12 birim & entegrasyon testi
+npm run benchmark                           # %0 halüsinasyon, %100 karantina, risk & çapraz sorgu ölçümü
+npm run detect -- ./ornek.jsonl             # Sunucu veri formatı ve eksik kilit tanıyıcı
+npm run ingest -- ./ham-kararlar.jsonl      # 11M satır streaming doğrulama ve karantina
+```
 
 ---
 
@@ -109,4 +64,4 @@ python3 -m http.server 8080
 
 ## Lisans
 
-[MIT Lisansı](./LICENSE)
+[MIT Lisansı](./LICENSE) — Bilgilendirme amaçlıdır; hukuki danışmanlık yerine geçmez.

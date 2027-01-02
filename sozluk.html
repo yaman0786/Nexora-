@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora — Sade Türk Hukuku Sözlüğü</title>
+  <meta
+    name="description"
+    content="Kira, iş, tüketici, borçlar, KVKK ve usul hukukunda sık karşılaşılan 36 temel kavramın kanun referanslı sade Türkçe açıklamaları."
+  />
+  <meta name="theme-color" content="#0F4C4A" />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/agents.css" />
+</head>
+<body>
+  <a href="#dict-main" class="skip-link">Sözlüğe atla</a>
+
+  <header class="ws-header">
+    <div class="container ws-header-inner">
+      <a href="./index.html" class="brand" aria-label="Nexora ana sayfa">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#0F4C4A" />
+          <path d="M11 26V10H13.8L22.2 21.8V10H25V26H22.2L13.8 14.2V26H11Z" fill="#FAF8F4" />
+          <circle cx="24" cy="10" r="2.2" fill="#C49B56" />
+        </svg>
+        <span class="brand-name">Nexora</span>
+      </a>
+      <div class="ws-header-actions">
+        <a href="./index.html" class="btn btn--secondary btn--sm">Ana Sayfa</a>
+        <a href="./ajanlar.html" class="btn btn--primary btn--sm">7 Ajan Stüdyosu</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="ws-main" id="dict-main">
+    <div class="container">
+      <div class="ws-intro">
+        <div>
+          <p class="eyebrow">Yalnızca Kanun Referanslı · Sıfır Uydurma İçtihat</p>
+          <h1 class="ws-title">Sade Türk Hukuku Sözlüğü</h1>
+          <p class="ws-subtitle">
+            Sözleşmelerde ve günlük hayatta en sık karşılaşılan 36 hukuki kavramı ağır jargon
+            olmadan, ilgili kanun maddesiyle birlikte arayın ve öğrenin.
+          </p>
+        </div>
+        <span class="demo-badge" id="dict-count">36 kavram</span>
+      </div>
+
+      <section class="ws-card" aria-label="Sözlük arama ve filtreleme">
+        <div class="evo-form">
+          <label for="dict-search" class="skip-link">Hukuki kavram ara</label>
+          <input
+            type="search"
+            id="dict-search"
+            class="evo-field"
+            placeholder="Kavram veya kanun maddesi ara (ör. depozito, TBK 344, cayma, kefalet, KVKK)..."
+          />
+          <div class="demo-tabs" id="dict-categories" role="tablist" aria-label="Hukuk alanı filtreleri"></div>
+        </div>
+      </section>
+
+      <div class="features-grid" id="dict-grid" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>© 2027 Nexora · Sade Türk Hukuku Sözlüğü</span>
+        <span>Bilgilendirme amaçlıdır; hukuki danışmanlık yerine geçmez.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { DICTIONARY_CATEGORIES, DICTIONARY_TERMS } from './scripts/dictionary-data.js';
+
+    const searchEl = document.getElementById('dict-search');
+    const catsEl = document.getElementById('dict-categories');
+    const gridEl = document.getElementById('dict-grid');
+    const countEl = document.getElementById('dict-count');
+
+    let activeCat = 'all';
+
+    const escapeHtml = (s) =>
+      String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    const normalizeTr = (s) => String(s || '').toLocaleLowerCase('tr-TR');
+
+    function renderCats() {
+      catsEl.innerHTML = DICTIONARY_CATEGORIES.map(
+        (c) =>
+          `<button type="button" role="tab" aria-selected="${c.id === activeCat}" class="demo-tab ${c.id === activeCat ? 'is-active' : ''}" data-cat="${c.id}">${escapeHtml(c.label)}</button>`
+      ).join('');
+
+      catsEl.querySelectorAll('[data-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          renderCats();
+          renderTerms();
+        });
+      });
+    }
+
+    function renderTerms() {
+      const q = normalizeTr(searchEl.value.trim());
+      const items = DICTIONARY_TERMS.filter((t) => {
+        if (activeCat !== 'all' && t.category !== activeCat) return false;
+        if (!q) return true;
+        return normalizeTr(`${t.term} ${t.ref} ${t.plain} ${t.tip}`).includes(q);
+      });
+
+      countEl.textContent = `${items.length} kavram`;
+
+      if (!items.length) {
+        gridEl.innerHTML =
+          '<div class="demo-empty-hint" style="grid-column: 1 / -1;">Aramanızla eşleşen kavram bulunamadı. Başka bir anahtar kelime veya kategori deneyin.</div>';
+        return;
+      }
+
+      gridEl.innerHTML = items
+        .map(
+          (t) => `
+          <article class="feature-card">
+            <div class="feature-head" style="margin-bottom: 0.85rem;">
+              <span class="meta-pill">${escapeHtml(t.ref)}</span>
+            </div>
+            <h2 class="feature-title" style="font-size: 1.25rem;">${escapeHtml(t.term)}</h2>
+            <p class="feature-description" style="margin-bottom: 0.9rem;">${escapeHtml(t.plain)}</p>
+            <div class="feature-meta" style="font-family: var(--font-sans); color: var(--ink-secondary);">
+              <strong style="color: var(--brand-pine);">Pratik Not:</strong> ${escapeHtml(t.tip)}
+            </div>
+          </article>`
+        )
+        .join('');
+    }
+
+    searchEl.addEventListener('input', renderTerms);
+    renderCats();
+    renderTerms();
+  </script>
+</body>
+</html>
