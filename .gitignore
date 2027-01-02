@@ -9,3 +9,5 @@ Thumbs.db
 node_modules/
 .env
 .env.local
+data/knowledge-store.json
+data/*.tmp

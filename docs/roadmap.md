@@ -8,13 +8,16 @@ Nexora’nın geliştirme planı, önce sade ve doğrulanabilir bir temel oluşt
 - [x] Duyarlı ve erişilebilir Türkçe tanıtım sayfası (`index.html`)
 - [x] Etkileşimli sözleşme sadeleştirme simülasyonu (`Kira`, `İş`, `Abonelik`)
 - [x] Tarayıcı içi kural tabanlı Türkçe hukuki terim çözümleyici (15 temel kavram)
+- [x] **7 Ajanlı Hukuki Denetim Stüdyosu** (`ajanlar.html`): 1 Canlı Baş Denetçi Ajan + 6 Uzman Hukuk Ajanı
+- [x] Dosya yükleme (`.docx`, `.txt`, `.md`, `.html`, metin tabanlı `.pdf`), 6 ayrı uzman raporu ve **6×6 çapraz sorgulama**
+- [x] Nihai Karar Raporu, canlı Baş Denetçi soru-cevap paneli ve Markdown/PDF dışa aktarma
 - [x] Proje dokümantasyonu (`README.md`, `docs/`, `CONTRIBUTING.md`, `LICENSE`)
 
 ## Faz 2 — İçerik ve Sözlük Genişlemesi (Planlanan)
 
 - [ ] Aranabilir, kategorize edilmiş **Sade Hukuki Kavramlar Sözlüğü** sayfası (50+ terim)
 - [ ] Günlük hayat için **kontrol listesi ve dilekçe rehberleri** (kira artışı itirazı, abonelik iptali, ayıp bildirimi)
-- [ ] Daha fazla gerçekçi senaryo ve yazdırılabilir özet görünümü (`@media print`)
+- [ ] Daha fazla gerçekçi senaryo ve OCR destekli PDF okuma entegrasyonu
 
 ## Faz 3 — Kaynaklı Belge Analiz Motoru (Planlanan)
 
